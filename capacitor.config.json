@@ -1,0 +1,12 @@
+{
+  "appId": "com.studydashboard.app",
+  "appName": "Study Dashboard",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false
+  },
+  "server": {
+    "iosScheme": "capacitor"
+  }
+}
