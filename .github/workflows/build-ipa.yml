@@ -1,1 +1,109 @@
+name: Build iOS IPA (unsigned)
 
+on:
+  workflow_dispatch:        # Actions tab -> "Build iOS IPA (unsigned)" -> Run workflow
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write           # needed to attach the .ipa to a Release
+
+jobs:
+  build:
+    runs-on: macos-26       # Xcode 26.x (required by Capacitor 8)
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare www (copy HTML + local supabase-js + native shim)
+        run: npm run prepare:www
+
+      - name: Create iOS project (Capacitor)
+        run: npx cap add ios
+
+      - name: Apply name / bundle id / icon / splash / Info.plist
+        run: bash scripts/patch-ios.sh
+
+      - name: Sync web assets into the iOS project
+        run: npx cap sync ios
+
+      - name: Xcode info
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project ios/App/App.xcodeproj
+
+      - name: Build (Release, device, no code signing)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build | tee xcodebuild.log | tail -n 60
+
+      - name: Package .ipa
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          test -d "$APP_PATH" || { echo "No .app produced"; exit 1; }
+          echo "Built: $APP_PATH"
+
+          # sanity checks
+          test -f "$APP_PATH/public/index.html" || { echo "index.html missing from bundle"; exit 1; }
+          test -f "$APP_PATH/public/native-shim.js" || { echo "native-shim.js missing from bundle"; exit 1; }
+          test -f "$APP_PATH/public/vendor/supabase.js" || { echo "supabase.js missing from bundle"; exit 1; }
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$APP_PATH/Info.plist"
+          file "$APP_PATH/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")"
+
+          mkdir -p ipa/Payload
+          cp -R "$APP_PATH" ipa/Payload/
+          (cd ipa && zip -qry ../StudyDashboard-unsigned.ipa Payload)
+          ls -lh StudyDashboard-unsigned.ipa
+          unzip -l StudyDashboard-unsigned.ipa | head -n 15
+
+      - name: Zip generated iOS project (for reference)
+        run: zip -qry ios-project.zip ios -x "ios/App/Pods/*" "ios/App/build/*"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyDashboard-unsigned-ipa
+          path: StudyDashboard-unsigned.ipa
+          retention-days: 30
+
+      - name: Upload iOS project artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: ios-project.zip
+          retention-days: 30
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+
+      - name: Publish as GitHub Release (direct .ipa download)
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: IPA build ${{ github.run_number }}
+          files: StudyDashboard-unsigned.ipa
