@@ -16,10 +16,17 @@
   var isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
   // Native shell marker — allows CSS to hide the HTML bottom bar in the SwiftUI app
   // while keeping it for Safari / home-screen web version
+  // For iOS 26+ we use system TabView, not custom capsule, so we set a flag for
+  // the new native tab bar height to adjust content padding.
   try {
     if (isNative) {
       document.documentElement.setAttribute('data-native-shell', 'true');
       document.documentElement.classList.add('native-shell');
+      // System TabView's tab bar is ~49pt + safe area. We set a CSS variable
+      // so the HTML content doesn't get hidden behind it.
+      document.documentElement.style.setProperty('--native-tab-bar-height', '88px');
+      // Mark that we are using system TabView, not custom capsule
+      document.documentElement.setAttribute('data-native-tabview', 'true');
     }
   } catch (e) { /* ignore */ }
   if (!isNative) return;

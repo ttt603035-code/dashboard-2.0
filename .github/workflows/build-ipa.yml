@@ -1,8 +1,10 @@
 name: Build iOS IPA (unsigned)
 
 on:
-  workflow_dispatch:        # Actions tab -> "Build iOS IPA (unsigned)" -> Run workflow
+  workflow_dispatch:
   push:
+    branches: [main, master, 'arena/**']
+  pull_request:
     branches: [main, master]
 
 permissions:
