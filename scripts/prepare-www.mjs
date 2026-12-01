@@ -5,6 +5,7 @@
 //   3. load native-shim.js first (download/clipboard/localStorage-backup helpers)
 import fs from 'node:fs';
 import path from 'node:path';
+import { applyShell } from './apply-shell.mjs';
 
 const root = process.cwd();
 const www = path.join(root, 'www');
@@ -13,6 +14,7 @@ fs.mkdirSync(path.join(www, 'vendor'), { recursive: true });
 
 let html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
 const before = html.length;
+html = applyShell(html, root);   // bottom nav + safe-area / full-screen changes
 
 function mustReplace(re, replacement, label) {
   if (!re.test(html)) throw new Error(`prepare-www: pattern not found for "${label}"`);
