@@ -15,7 +15,6 @@ const filesToAdd = ['NativeAppTab.swift', 'SharedWebView.swift', 'NativeTabView.
 function log(msg) { console.log(`  ✓ ${msg}`); }
 
 function generateId() {
-  // 24 hex uppercase chars like Xcode
   return crypto.randomBytes(12).toString('hex').toUpperCase();
 }
 
@@ -37,7 +36,6 @@ for (const f of filesToAdd) {
   }
   fs.copyFileSync(src, dst);
   log(`copied ${f} -> ios/App/App/${f}`);
-  // Verify glassEffect string present (only required in the tab bar file)
   if (f === 'NativeGlassTabBar.swift') {
     const content = fs.readFileSync(dst, 'utf8');
     if (!content.includes('glassEffect(.regular, in: Capsule())')) {
@@ -75,7 +73,6 @@ if (!fs.existsSync(pbxPath)) {
 }
 let pbx = fs.readFileSync(pbxPath, 'utf8');
 
-// Check if already patched (look for first file)
 if (pbx.includes('NativeGlassTabBar.swift')) {
   log('project.pbxproj already contains native files — skipping');
 } else {
@@ -85,44 +82,56 @@ if (pbx.includes('NativeGlassTabBar.swift')) {
     return { fname, fileRefId, buildFileId };
   });
 
-  // Add PBXBuildFile entries
   const buildFileEntries = entries.map(e => `\t\t${e.buildFileId} /* ${e.fname} in Sources */ = {isa = PBXBuildFile; fileRef = ${e.fileRefId} /* ${e.fname} */; };`).join('\n');
   pbx = pbx.replace('/* End PBXBuildFile section */', buildFileEntries + '\n/* End PBXBuildFile section */');
 
-  // Add PBXFileReference entries
   const fileRefEntries = entries.map(e => `\t\t${e.fileRefId} /* ${e.fname} */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ${e.fname}; sourceTree = "<group>"; };`).join('\n');
   pbx = pbx.replace('/* End PBXFileReference section */', fileRefEntries + '\n/* End PBXFileReference section */');
 
-  // Add to PBXGroup App children — find dynamically by searching for "path = App;" group
-  // The App group block looks like: <ID> /* App */ = { isa = PBXGroup; children = ( ... ); path = App; ...
-  // We find it via regex that doesn't rely on hard-coded ID.
+  // Add to PBXGroup App children — try regex first, fallback to manual search
+  let addedToGroup = false;
   const appGroupRegex = /([0-9A-F]{24} \/\* App \*\/ = \{[^}]*?children = \()([\s\S]*?)(\);\s*[^}]*?path = App;)/m;
   const groupMatch = pbx.match(appGroupRegex);
-  if (!groupMatch) {
-    console.error('Could not locate App group in pbxproj (dynamic search failed)');
-    // Debug dump around App
-    const idx = pbx.indexOf('/* App */');
-    console.error(pbx.slice(Math.max(0, idx-500), idx+800));
-    process.exit(1);
+  if (groupMatch) {
+    const existingChildren = groupMatch[2];
+    const newChildren = entries.map(e => `\t\t\t\t${e.fileRefId} /* ${e.fname} */,`).join('\n');
+    const updatedChildren = existingChildren.trimEnd() + '\n' + newChildren + '\n';
+    pbx = pbx.replace(appGroupRegex, `$1${updatedChildren}$3`);
+    log('added files to App PBXGroup (regex)');
+    addedToGroup = true;
   }
-  const existingChildren = groupMatch[2];
-  const newChildren = entries.map(e => `\t\t\t\t${e.fileRefId} /* ${e.fname} */,`).join('\n');
-  const updatedChildren = existingChildren.trimEnd() + '\n' + newChildren + '\n';
-  pbx = pbx.replace(appGroupRegex, `$1${updatedChildren}$3`);
-  log('added files to App PBXGroup');
+  if (!addedToGroup) {
+    const appPathIdx = pbx.indexOf('path = App;');
+    if (appPathIdx === -1) {
+      console.error('Could not locate App group (path = App not found)');
+      process.exit(1);
+    }
+    const before = pbx.slice(0, appPathIdx);
+    const childrenIdx = before.lastIndexOf('children = (');
+    if (childrenIdx === -1) {
+      console.error('Could not locate children = ( for App group');
+      process.exit(1);
+    }
+    const childrenStart = childrenIdx + 'children = ('.length;
+    const closingIdx = pbx.indexOf(');', childrenStart);
+    if (closingIdx === -1 || closingIdx > appPathIdx) {
+      console.error('Could not locate closing ); for App group children');
+      process.exit(1);
+    }
+    const existing = pbx.slice(childrenStart, closingIdx);
+    const newChildren = entries.map(e => `\t\t\t\t${e.fileRefId} /* ${e.fname} */,`).join('\n');
+    const updated = existing.trimEnd() + '\n' + newChildren + '\n';
+    pbx = pbx.slice(0, childrenStart) + updated + pbx.slice(closingIdx);
+    log('added files to App PBXGroup (fallback)');
+    addedToGroup = true;
+  }
 
-  // Add to PBXSourcesBuildPhase files — dynamically locate the App target's Sources phase
-  // Find all PBXSourcesBuildPhase blocks: "<ID> /* Sources */ = { isa = PBXSourcesBuildPhase; files = ( ... ); runOnlyForDeploymentPostprocessing = 0; }"
-  // There may be multiple (for App and for Tests). We want the one whose parent target is App.
-  // Heuristic: pick the first Sources block that is before the first PBXNativeTarget "App" or just pick the first one that contains common App files like AppDelegate.swift in its files list.
-  // Simpler: find all Sources blocks, pick the one with most files or that contains AppDelegate.swift
   const sourcesRegex = /([0-9A-F]{24} \/\* Sources \*\/ = \{\s*isa = PBXSourcesBuildPhase;[\s\S]*?files = \()([\s\S]*?)(\);\s*runOnlyForDeploymentPostprocessing)/g;
   let sourcesMatches = [...pbx.matchAll(sourcesRegex)];
   if (sourcesMatches.length === 0) {
     console.error('Could not locate PBXSourcesBuildPhase');
     process.exit(1);
   }
-  // Pick the match whose files section contains AppDelegate.swift (the main App target)
   let chosen = null;
   for (const m of sourcesMatches) {
     if (m[2].includes('AppDelegate.swift') || m[2].includes('SceneDelegate.swift')) {
@@ -132,11 +141,8 @@ if (pbx.includes('NativeGlassTabBar.swift')) {
   }
   if (!chosen) chosen = sourcesMatches[0];
   console.log(`  found ${sourcesMatches.length} Sources phase(s), using ${chosen[1].trim().slice(0,40)}...`);
-
   const filesList = chosen[2];
   const sourcesBuildEntries = entries.map(e => `\t\t\t\t${e.buildFileId} /* ${e.fname} in Sources */,`).join('\n');
-  // Insert before closing ");"
-  // We need to replace only this occurrence, not all
   const fullBlock = chosen[0];
   const newBlock = fullBlock.replace(filesList, filesList.trimEnd() + '\n' + sourcesBuildEntries + '\n');
   pbx = pbx.replace(fullBlock, newBlock);
@@ -146,7 +152,6 @@ if (pbx.includes('NativeGlassTabBar.swift')) {
   log('patched project.pbxproj with ' + filesToAdd.join(', '));
 }
 
-// Verify
 let finalPbx = fs.readFileSync(pbxPath, 'utf8');
 for (const f of filesToAdd) {
   if (!finalPbx.includes(f)) {
@@ -154,7 +159,6 @@ for (const f of filesToAdd) {
     process.exit(1);
   }
 }
-// Extra check: ensure they are in Sources, not just Resources
 if (!finalPbx.match(/PBXSourcesBuildPhase[\s\S]*?NativeGlassTabBar\.swift[\s\S]*?runOnlyForDeploymentPostprocessing/)) {
   console.error('WARNING: NativeGlassTabBar not found in Sources phase (might be in Resources)');
 }
