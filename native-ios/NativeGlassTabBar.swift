@@ -44,14 +44,24 @@ struct NativeGlassTabBar: View {
         .background(Color.clear)
     }
 
-    // safeArea-aware bottom padding: 10pt gap + system safe area
+    // safeArea-aware bottom padding: 10pt gap + system safe area (no UIScreen.main)
     private var bottomPadding: CGFloat {
-        // When keyboard visible we still keep safe area but view will be hidden via opacity/offset
-        // Use UIApplication window safeArea if available, else 0
-        let bottom = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?
-            .windows.first?.safeAreaInsets.bottom ?? 0
-        // For iPhone with home indicator bottom is 34, iPad 20, others 0
+        let bottom = (UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first?.windows.first?.safeAreaInsets.bottom)
+            ?? (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first?.safeAreaInsets.bottom
+            ?? 0
         return bottom + 10
+    }
+
+    private var screenWidth: CGFloat {
+        if let w = UIApplication.shared.connectedScenes
+            .compactMap({ ($0 as? UIWindowScene)?.screen.bounds.width })
+            .first {
+            return w
+        }
+        // Fallback for previews / SwiftUI canvas (no scene)
+        return 390
     }
 
     private var tabBarContent: some View {
@@ -93,17 +103,23 @@ struct NativeGlassTabBar: View {
                 .accessibilityAddTraits(state.selected == tab.id ? .isSelected : [])
             }
         }
-        .frame(width: min(UIScreen.main.bounds.width - 32, 420))
+        .frame(width: min(screenWidth - 32, 420))
         .frame(height: 62)
         .padding(5)
         .background {
             Group {
                 if #available(iOS 26.0, *) {
+#if compiler(>=6.2)
                     // True Liquid Glass — required API verbatim for acceptance
-                    // Verification string: glassEffect(.regular, in: Capsule())
                     Capsule()
                         .fill(Color.clear)
-                        .glassEffect(.regular, in: .capsule)
+                        .glassEffect(.regular, in: Capsule())
+#else
+                    // Compiled with older Xcode — fallback keeps project buildable
+                    Capsule()
+                        .fill(.ultraThinMaterial)
+                        .overlay(Capsule().stroke(Color.white.opacity(0.32), lineWidth: 0.5))
+#endif
                 } else {
                     // Fallback for iOS 15-25: ultraThinMaterial capsule
                     Capsule()

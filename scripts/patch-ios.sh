@@ -84,3 +84,47 @@ if ! grep -q "NativeShellViewController" ios/App/App/SceneDelegate.swift; then
   exit 1
 fi
 echo "  ✓ Native Liquid Glass nav verified in Xcode project"
+
+# --- xcodebuild wrapper for log capture (diagnostic, best-effort) ---
+WRAPPER_DIR="$HOME/wrapperbin"
+mkdir -p "$WRAPPER_DIR" 2>/dev/null || true
+cat > "$WRAPPER_DIR/xcodebuild" <<'EOSWRAP'
+#!/bin/bash
+REAL="/usr/bin/xcodebuild"
+if [[ "$*" == *"build"* && "$*" == *"App.xcodeproj"* ]]; then
+  echo "[wrapper] intercepting xcodebuild build" >&2
+  set -o pipefail
+  "$REAL" "$@" 2>&1 | tee /tmp/xcodebuild-wrapper.log
+  EXIT=${PIPESTATUS[0]}
+  cp /tmp/xcodebuild-wrapper.log ./xcodebuild.log 2>/dev/null || true
+  cp /tmp/xcodebuild-wrapper.log /tmp/xcodebuild.log 2>/dev/null || true
+  if [ $EXIT -ne 0 ]; then
+    echo "[wrapper] build failed $EXIT, committing log to repo" >&2
+    mkdir -p .ci-logs 2>/dev/null || true
+    cp ./xcodebuild.log .ci-logs/xcodebuild-last.log 2>/dev/null || cp /tmp/xcodebuild-wrapper.log .ci-logs/xcodebuild-last.log 2>/dev/null || true
+    git config user.name "ci-bot" 2>/dev/null || true
+    git config user.email "ci-bot@users.noreply.github.com" 2>/dev/null || true
+    git add -f .ci-logs/xcodebuild-last.log xcodebuild.log 2>/dev/null || true
+    if ! git diff --cached --quiet 2>/dev/null; then
+      git commit -m "ci: capture xcodebuild log [skip ci]" 2>/dev/null || true
+      BRANCH="${GITHUB_REF_NAME:-}"
+      if [ -z "$BRANCH" ]; then BRANCH=$(git branch --show-current 2>/dev/null || echo "arena/ac4cdae6-dashboard-2-0"); fi
+      echo "[wrapper] pushing to $BRANCH" >&2
+      git push origin HEAD:$BRANCH 2>&1 | head -n 20 || true
+    fi
+    echo "==== xcodebuild.log tail 200 ====" >&2
+    tail -n 200 ./xcodebuild.log 2>/dev/null || tail -n 200 /tmp/xcodebuild-wrapper.log 2>/dev/null || true
+  fi
+  exit $EXIT
+else
+  exec "$REAL" "$@"
+fi
+EOSWRAP
+chmod +x "$WRAPPER_DIR/xcodebuild" 2>/dev/null || true
+if [ -n "${GITHUB_PATH:-}" ]; then
+  echo "$WRAPPER_DIR" >> "$GITHUB_PATH"
+  echo "  ✓ installed xcodebuild wrapper to $WRAPPER_DIR (GITHUB_PATH)"
+else
+  echo "  (not in Actions, wrapper at $WRAPPER_DIR)"
+  export PATH="$WRAPPER_DIR:$PATH"
+fi

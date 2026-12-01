@@ -260,7 +260,10 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
 
     @objc private func keyboardWillChangeFrame(_ notification: Notification) {
         if let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect {
-            let isVisible = frame.origin.y < UIScreen.main.bounds.height - 10
+            let screenH = UIApplication.shared.connectedScenes
+                .compactMap { ($0 as? UIWindowScene)?.screen.bounds.height }
+                .first ?? 812
+            let isVisible = frame.origin.y < screenH - 10
             if isVisible != navState.isKeyboardVisible {
                 DispatchQueue.main.async {
                     SwiftUI.withAnimation(.easeInOut(duration: 0.25)) {
