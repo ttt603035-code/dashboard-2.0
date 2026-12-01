@@ -325,3 +325,27 @@ html[data-accent="brown"] { --accent: var(--ac-brown);  --accent-hover: var(--ac
 
 /* Scrolling inside the page never chains to the (non-scrolling) document */
 html .content{ overscroll-behavior-y: contain; }
+
+/* ==========================================================================
+   Native SwiftUI shell — hide HTML bottom bar, keep content padding
+   When running inside the Capacitor native app, the bottom four tabs are
+   rendered by SwiftUI Liquid Glass (NativeGlassTabBar). We hide the HTML
+   replica to avoid two bars. Safari / PWA keeps the original bar.
+   ========================================================================== */
+html[data-native-shell] .lg-nav,
+html.native-shell .lg-nav,
+html[data-native-shell].native-shell .lg-nav {
+  display: none !important;
+}
+/* Keep the original bottom padding so content never hides behind the native bar.
+   The native bar floats with the same geometry (62px + gap + safe area). */
+html[data-native-shell] .content,
+html.native-shell .content {
+  padding-bottom: var(--nav-space) !important;
+}
+/* Native mode: ensure keyboard handling still hides content padding correctly;
+   SwiftUI itself slides away when keyboard appears. */
+html[data-native-shell] body.lg-typing .lg-nav {
+  transform: none;
+  opacity: 1;
+}

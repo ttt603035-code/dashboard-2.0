@@ -1,0 +1,19 @@
+# Generated iOS project (recreated on CI via npx cap add ios)
+ios/
+build/
+www/
+dist/
+# Node
+node_modules/
+# Xcode
+DerivedData/
+Pods/
+# OS
+.DS_Store
+Thumbs.db
+# Temp
+*.log
+xcodebuild.log
+ipa/
+*.ipa
+*.zip

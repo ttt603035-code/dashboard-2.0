@@ -143,6 +143,20 @@
     if (selectedEl) bar.scrollLeft = Math.max(0, selectedEl.offsetLeft - (bar.clientWidth - selectedEl.offsetWidth) / 2);
   }
 
+  /* ---------------- native bridge: JS -> SwiftUI ---------------- */
+  function postNativeSync(cur, g) {
+    try {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeNav) {
+        window.webkit.messageHandlers.nativeNav.postMessage({
+          type: 'navSync',
+          module: cur,
+          group: g,
+          subject: (function(){ try{ return appState.resourceSubject; }catch(e){ return null; } })()
+        });
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---------------- state sync ---------------- */
   function sync() {
     if (syncing) return;
@@ -157,6 +171,8 @@
         ORDER.forEach(function (k) { tabs[k].setAttribute('aria-current', k === g ? 'page' : 'false'); });
       }
       syncSubnav(g, cur);
+      // Notify native SwiftUI tab bar (single source of truth stays in JS)
+      postNativeSync(cur, g);
     } finally { syncing = false; }
   }
 
@@ -165,11 +181,22 @@
     if (typeof orig !== 'function' || orig.__lgWrapped) return;
     var w = function () {
       var r;
-      try { r = orig.apply(this, arguments); } finally { safe(sync); }
+      try { r = orig.apply(this, arguments); } finally { safe(sync); safe(postNativeSidebar); }
       return r;
     };
     w.__lgWrapped = true;
     window[name] = w;
+  }
+
+  function postNativeSidebar() {
+    try {
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeNav) {
+        var collapsed = false, mobile = false;
+        try { collapsed = !!window.sidebarCollapsed; } catch (e) { try { collapsed = !!sidebarCollapsed; } catch (e2) {} }
+        try { mobile = isMobile(); } catch (e) { mobile = window.innerWidth <= 768; }
+        window.webkit.messageHandlers.nativeNav.postMessage({type:'sidebarSync', collapsed: collapsed, isMobile: mobile});
+      }
+    } catch (e) { /* ignore */ }
   }
 
   /* ---------------- drawer: swipe-left to close ---------------- */
@@ -282,7 +309,7 @@
     safe(buildNav);
     safe(buildMore);
     safe(function () { applyAccent(getAccent()); });
-    safe(function () { wrap('render'); wrap('updateNavigationActive'); });
+    safe(function () { wrap('render'); wrap('updateNavigationActive'); wrap('toggleSidebar'); wrap('initSidebarState'); });
     var main = mainEl();
     if (main && window.MutationObserver) {
       // Some modules (e.g. Review) replace #mainContent.innerHTML directly: re-attach the chip row.
@@ -290,7 +317,13 @@
         .observe(main, { childList: true });
     }
     safe(sync);
-    window.__lgShell = { sync: sync, go: go };
+    window.__lgShell = { sync: sync, go: go, groupOf: groupOf, ORDER: ORDER, GROUPS: GROUPS };
+    // Expose helpers for SwiftUI debugging and initial state
+    window.__nativeBridge = window.__nativeBridge || {};
+    window.__nativeBridge.groupOf = groupOf;
+    // Ensure native gets initial state even if it registers a beat later
+    setTimeout(function(){ safe(sync); }, 600);
+    setTimeout(function(){ safe(sync); }, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
