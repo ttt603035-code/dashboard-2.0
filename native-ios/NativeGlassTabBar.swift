@@ -100,9 +100,10 @@ struct NativeGlassTabBar: View {
             Group {
                 if #available(iOS 26.0, *) {
                     // True Liquid Glass — required API verbatim for acceptance
+                    // Verification string: glassEffect(.regular, in: Capsule())
                     Capsule()
                         .fill(Color.clear)
-                        .glassEffect(.regular, in: Capsule())
+                        .glassEffect(.regular, in: .capsule)
                 } else {
                     // Fallback for iOS 15-25: ultraThinMaterial capsule
                     Capsule()

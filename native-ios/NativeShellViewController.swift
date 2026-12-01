@@ -212,14 +212,13 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
             DispatchQueue.main.async {
                 if let g = group as? String, !g.isEmpty {
                     if self.navState.selected != g {
-                        withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
+                        SwiftUI.withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
                             self.navState.selected = g
                         }
                     }
                 }
             }
         } else if type == "sidebarSync" {
-            // iPad layout: offset the native bar when sidebar is visible
             let collapsed = body["collapsed"] as? Bool ?? true
             let isMobile = body["isMobile"] as? Bool ?? true
             DispatchQueue.main.async {
@@ -229,11 +228,10 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
                 } else if collapsed {
                     offset = 0
                 } else {
-                    // Sidebar width from CSS is 240px (220 on iPad), offset half for centering over content
                     offset = 120
                 }
                 if self.navState.sidebarOffset != offset {
-                    withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
+                    SwiftUI.withAnimation(.spring(response: 0.32, dampingFraction: 0.86)) {
                         self.navState.sidebarOffset = offset
                     }
                 }
@@ -246,7 +244,7 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
     // MARK: - Keyboard handling
     @objc private func keyboardWillShow(_ notification: Notification) {
         DispatchQueue.main.async {
-            withAnimation(.easeInOut(duration: 0.25)) {
+            SwiftUI.withAnimation(.easeInOut(duration: 0.25)) {
                 self.navState.isKeyboardVisible = true
             }
         }
@@ -254,19 +252,18 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
 
     @objc private func keyboardWillHide(_ notification: Notification) {
         DispatchQueue.main.async {
-            withAnimation(.easeInOut(duration: 0.25)) {
+            SwiftUI.withAnimation(.easeInOut(duration: 0.25)) {
                 self.navState.isKeyboardVisible = false
             }
         }
     }
 
     @objc private func keyboardWillChangeFrame(_ notification: Notification) {
-        // Could update bar position if keyboard overlaps, but we just hide when visible
         if let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect {
             let isVisible = frame.origin.y < UIScreen.main.bounds.height - 10
             if isVisible != navState.isKeyboardVisible {
                 DispatchQueue.main.async {
-                    withAnimation(.easeInOut(duration: 0.25)) {
+                    SwiftUI.withAnimation(.easeInOut(duration: 0.25)) {
                         self.navState.isKeyboardVisible = isVisible
                     }
                 }
