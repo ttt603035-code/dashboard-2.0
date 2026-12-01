@@ -16,11 +16,11 @@ final class SharedWebViewManager {
 
 // UIViewControllerRepresentable that hosts the shared WKWebView
 struct SharedWebViewContainer: UIViewControllerRepresentable {
-    let tab: AppTab
+    let appTab: AppTab
     let isActive: Bool
 
     func makeUIViewController(context: Context) -> SharedWebViewController {
-        SharedWebViewController(tab: tab)
+        SharedWebViewController(appTab: appTab)
     }
 
     func updateUIViewController(_ uiViewController: SharedWebViewController, context: Context) {
@@ -37,14 +37,14 @@ struct SharedWebViewContainer: UIViewControllerRepresentable {
 }
 
 class SharedWebViewController: UIViewController {
-    let tab: AppTab
+    let appTab: AppTab
     var ownsWebView: Bool {
         guard let webView = SharedWebViewManager.shared.webView else { return false }
         return webView.superview == view
     }
 
-    init(tab: AppTab) {
-        self.tab = tab
+    init(appTab: AppTab) {
+        self.appTab = appTab
         super.init(nibName: nil, bundle: nil)
     }
     required init?(coder: NSCoder) { fatalError() }

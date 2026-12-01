@@ -65,7 +65,7 @@ struct NativeTabView: View {
     @ViewBuilder
     private func tabContent(for tab: AppTab) -> some View {
         if selectedTab == tab {
-            SharedWebViewContainer(tab: tab, isActive: true)
+            SharedWebViewContainer(appTab: tab, isActive: true)
                 .ignoresSafeArea(.all, edges: .all)
         } else {
             Color.clear
@@ -83,8 +83,7 @@ struct NativeTabView: View {
         ZStack(alignment: .bottom) {
             // Legacy: WebView full-screen behind capsule
             if #available(iOS 16.0, *) {
-                // Use same active-tab container for consistency
-                SharedWebViewContainer(tab: selectedTab, isActive: true)
+                SharedWebViewContainer(appTab: selectedTab, isActive: true)
                     .ignoresSafeArea()
             } else {
                 Color.clear
