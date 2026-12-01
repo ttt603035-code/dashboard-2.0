@@ -1,100 +1,110 @@
 import WebKit
 import Capacitor
+import SwiftUI
 
-// Shared WKWebView manager — ensures a single WKWebView instance across all tabs
-// Kumone's approach keeps separate NavigationStacks per tab, but our HTML app
-// must preserve localStorage/scroll/form state, so we reuse one WebView.
-
-final class SharedWebViewManager: ObservableObject {
+// Shared WKWebView manager — single instance across all tabs to preserve HTML state
+final class SharedWebViewManager {
     static let shared = SharedWebViewManager()
+    private init() {}
     var bridgeVC: CAPBridgeViewController?
     var webView: WKWebView? { bridgeVC?.webView }
-
     func setBridge(_ vc: CAPBridgeViewController) {
         bridgeVC = vc
-        // Ensure webView is loaded
-        _ = vc.view
+        _ = vc.view // force webView creation
     }
 }
 
-// MARK: - UIViewControllerRepresentable that hosts the shared CAPBridgeViewController's view
-// Each tab's content is this wrapper; switching tabs re-parents the same WKWebView
-// without reload, preserving all JS state.
-
-import SwiftUI
-
+// UIViewControllerRepresentable that hosts the shared WKWebView
 struct SharedWebViewContainer: UIViewControllerRepresentable {
     let tab: AppTab
+    let isActive: Bool
 
     func makeUIViewController(context: Context) -> SharedWebViewController {
         SharedWebViewController(tab: tab)
     }
 
     func updateUIViewController(_ uiViewController: SharedWebViewController, context: Context) {
-        // No-op — WebView is shared and lives in SharedWebViewManager
-        // When tab changes, the system will call make/update and we ensure
-        // the webView is still visible.
-        uiViewController.updateTab(tab)
+        if isActive {
+            uiViewController.attachWebView()
+        } else {
+            // If this inactive container somehow still holds the webView, release it
+            // (the active tab will re-attach shortly)
+            if uiViewController.ownsWebView {
+                uiViewController.detachWebView()
+            }
+        }
     }
 }
 
 class SharedWebViewController: UIViewController {
     let tab: AppTab
-   private var hasLaidOut = false
+    var ownsWebView: Bool {
+        guard let webView = SharedWebViewManager.shared.webView else { return false }
+        return webView.superview == view
+    }
 
     init(tab: AppTab) {
         self.tab = tab
         super.init(nibName: nil, bundle: nil)
     }
-
     required init?(coder: NSCoder) { fatalError() }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
-        attachWebViewIfNeeded()
     }
-
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // Only attach if we are the active tab — checked via parent TabView logic
+        // We don't auto-attach here; updateUIViewController drives it
+    }
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        attachWebViewIfNeeded()
+        // If we own the webView, keep it filling bounds
+        if ownsWebView, let webView = SharedWebViewManager.shared.webView {
+            webView.frame = view.bounds
+        }
     }
 
-    func updateTab(_ newTab: AppTab) {
-        // No reload — JS will handle module switch via __lgShell.go
-    }
-
-    private func attachWebViewIfNeeded() {
+    func attachWebView() {
         guard let webView = SharedWebViewManager.shared.webView else {
-            // Fallback placeholder if bridge not ready yet
-            if view.subviews.isEmpty {
-                let label = UILabel()
-                label.text = "Loading Study Dashboard..."
-                label.textAlignment = .center
-                label.textColor = .secondaryLabel
-                label.translatesAutoresizingMaskIntoConstraints = false
-                view.addSubview(label)
-                NSLayoutConstraint.activate([
-                    label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-                    label.centerYAnchor.constraint(equalTo: view.centerYAnchor)
-                ])
-            }
+            showPlaceholder()
             return
         }
-
+        // Remove any placeholder
+        view.subviews.filter { $0 is UILabel }.forEach { $0.removeFromSuperview() }
         if webView.superview != view {
-            // Remove from previous parent and add to this tab's view
             webView.removeFromSuperview()
             webView.translatesAutoresizingMaskIntoConstraints = false
+            // Use frame-based for simplicity inside UIViewController's view
             view.addSubview(webView)
-            NSLayoutConstraint.activate([
-                webView.topAnchor.constraint(equalTo: view.topAnchor),
-                webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-                webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-            ])
-            // Ensure scrollView insets account for tab bar automatically via safeArea
+            webView.frame = view.bounds
+            webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             webView.scrollView.contentInsetAdjustmentBehavior = .automatic
+        }
+        webView.isHidden = false
+    }
+
+    func detachWebView() {
+        // Don't remove if we are active — but this is called only for inactive
+        // We just remove from superview; webView will be re-parented to active tab
+        if let webView = SharedWebViewManager.shared.webView, webView.superview == view {
+            webView.removeFromSuperview()
+        }
+    }
+
+    private func showPlaceholder() {
+        if view.subviews.isEmpty {
+            let label = UILabel()
+            label.text = "Loading Study Dashboard…"
+            label.textAlignment = .center
+            label.textColor = .secondaryLabel
+            label.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(label)
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            ])
         }
     }
 }

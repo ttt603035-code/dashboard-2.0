@@ -42,39 +42,53 @@ struct NativeTabView: View {
     private var iOS26TabView: some View {
         TabView(selection: $selectedTab) {
             Tab("Home", systemImage: AppTab.home.systemImage, value: .home) {
-                SharedWebViewContainer(tab: .home)
+                tabContent(for: .home)
             }
             Tab("Study", systemImage: AppTab.study.systemImage, value: .study) {
-                SharedWebViewContainer(tab: .study)
+                tabContent(for: .study)
             }
             Tab("Practice", systemImage: AppTab.practice.systemImage, value: .practice) {
-                SharedWebViewContainer(tab: .practice)
+                tabContent(for: .practice)
             }
             Tab("Planner", systemImage: AppTab.planner.systemImage, value: .planner) {
-                SharedWebViewContainer(tab: .planner)
+                tabContent(for: .planner)
             }
         }
-        // WKWebView's scroll is inside its own UIScrollView, not SwiftUI, so system
-        // cannot auto-minimize on scroll. Keep bar always visible.
         .tabBarMinimizeBehavior(.never)
         .tint(Color.accentColor)
+        // Force bottom bar on iPad — default sidebarAdaptable puts tabs at top
+        .maybeTabBarOnly()
     }
 
+    // Only the selected tab hosts the WebView; inactive tabs show empty placeholder
+    // This prevents 4 containers from fighting over the same WKWebView instance
+    @ViewBuilder
+    private func tabContent(for tab: AppTab) -> some View {
+        if selectedTab == tab {
+            SharedWebViewContainer(tab: tab, isActive: true)
+                .ignoresSafeArea(.all, edges: .all)
+        } else {
+            Color.clear
+                .ignoresSafeArea(.all, edges: .all)
+                .accessibilityHidden(true)
+        }
+    }
+
+    // Kept for reference
     private func tabPlaceholder(for tab: AppTab) -> some View {
-        // Kept for reference, not used in new design — WebView is now inside tabs
-        Color.clear
-            .ignoresSafeArea(.all, edges: .all)
-            .accessibilityLabel(tab.title)
+        Color.clear.ignoresSafeArea(.all, edges: .all).accessibilityLabel(tab.title)
     }
 
-    // MARK: - Legacy fallback for iOS 15–25
     private var legacyTabView: some View {
         ZStack(alignment: .bottom) {
-            // Full-screen WebView behind
-            SharedWebViewContainer(tab: selectedTab)
-                .ignoresSafeArea()
-
-            // Floating custom capsule at bottom
+            // Legacy: WebView full-screen behind capsule
+            if #available(iOS 16.0, *) {
+                // Use same active-tab container for consistency
+                SharedWebViewContainer(tab: selectedTab, isActive: true)
+                    .ignoresSafeArea()
+            } else {
+                Color.clear
+            }
             LegacyGlassTabHost(state: state, onSelect: { tab in
                 selectedTab = tab
                 onSelect(tab)
@@ -212,6 +226,18 @@ private struct LegacyGlassContent: View {
     private var screenWidth: CGFloat {
         if let w = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.screen.bounds.width }).first { return w }
         return 390
+    }
+}
+
+// Force bottom tab bar on iPad — iOS 18+ TabView defaults to top sidebar on iPad
+private extension View {
+    @ViewBuilder
+    func maybeTabBarOnly() -> some View {
+        if #available(iOS 18.0, *) {
+            self.tabViewStyle(.tabBarOnly)
+        } else {
+            self
+        }
     }
 }
 
