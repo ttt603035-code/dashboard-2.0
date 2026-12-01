@@ -69,7 +69,7 @@ fi
 
 # Verify that the native files are in the Xcode project (acceptance check)
 echo "== Verifying native navigation in Xcode project"
-for f in NativeAppTab.swift NativeTabView.swift NativeGlassTabBar.swift NativeShellViewController.swift; do
+for f in NativeAppTab.swift SharedWebView.swift NativeTabView.swift NativeGlassTabBar.swift NativeShellViewController.swift; do
   if ! grep -q "$f" "$PBX"; then
     echo "ERROR: $f not registered in $PBX"
     exit 1
@@ -84,6 +84,10 @@ if ! grep -q "Tab(" ios/App/App/NativeTabView.swift; then
   echo "ERROR: Tab definition not found (expected Tab(\"Home\"...) etc.)"
   exit 1
 fi
+if ! grep -q "SharedWebView" ios/App/App/NativeTabView.swift && ! grep -q "SharedWebView" ios/App/App/SharedWebView.swift; then
+  echo "ERROR: Shared WebView not found (must reuse single WKWebView)"
+  exit 1
+fi
 # Legacy fallback still contains glassEffect for older iOS, keep check
 if ! grep -q "glassEffect(.regular, in: Capsule())" ios/App/App/NativeGlassTabBar.swift; then
   echo "ERROR: Liquid Glass API not found in NativeGlassTabBar.swift (legacy fallback)"
@@ -93,7 +97,7 @@ if ! grep -q "NativeShellViewController" ios/App/App/SceneDelegate.swift; then
   echo "ERROR: SceneDelegate not patched to NativeShellViewController"
   exit 1
 fi
-echo "  ✓ Native TabView + Liquid Glass nav verified in Xcode project"
+echo "  ✓ Native TabView + shared WebView + Liquid Glass verified"
 
 # --- xcodebuild wrapper for log capture (diagnostic, best-effort) ---
 WRAPPER_DIR="$HOME/wrapperbin"

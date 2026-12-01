@@ -24,11 +24,16 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
         super.viewDidLoad()
         view.backgroundColor = UIColor.systemBackground
 
-        // ---- 1. Embed Capacitor bridge as full-screen background ----
-        // This hosts the WKWebView with all plugins. It stays alive for the app lifetime.
-        // Switching tabs does NOT recreate it — we just notify JS to change modules.
+        // ---- 1. Prepare shared WebView (single instance, never reloaded) ----
+        // The bridgeVC owns the WKWebView and Capacitor plugins. We keep it as
+        // a child view controller (hidden) so its lifecycle stays alive, but the
+        // actual WKWebView view will be re-parented into the TabView's tabs via
+        // SharedWebViewManager — switching tabs does NOT recreate or reload.
         addChild(bridgeVC)
+        // Add bridgeVC.view hidden — it still needs to be in hierarchy for plugins,
+        // but its webView will be moved to the visible tab's container.
         view.addSubview(bridgeVC.view)
+        bridgeVC.view.isHidden = true
         bridgeVC.view.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             bridgeVC.view.topAnchor.constraint(equalTo: view.topAnchor),
@@ -37,11 +42,12 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
             bridgeVC.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
         bridgeVC.didMove(toParent: self)
-        _ = bridgeVC.view // force load
+        _ = bridgeVC.view // force webView creation
+        SharedWebViewManager.shared.setBridge(bridgeVC)
 
-        // ---- 2. Overlay native TabView (transparent, tab bar at bottom) ----
-        // The TabView's content is Color.clear so the WebView behind shows through.
-        // The system renders the tab bar with Liquid Glass automatically on iOS 26.
+        // ---- 2. Host native TabView (system Liquid Glass on iOS 26) ----
+        // Each tab's content is SharedWebViewContainer which displays the SAME
+        // WKWebView instance — no reload, preserves HTML state.
         let tabView = NativeTabView(state: navState, onSelect: { [weak self] tab in
             self?.handleTabSelection(tab)
         })
@@ -59,7 +65,6 @@ class NativeShellViewController: UIViewController, WKScriptMessageHandler {
         ])
         hosting.didMove(toParent: self)
         self.hostingController = hosting
-        view.bringSubviewToFront(hosting.view)
 
         // ---- 3. Bridge setup (JS -> Native) ----
         setupWebViewBridge()

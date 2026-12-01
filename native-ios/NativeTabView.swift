@@ -36,69 +36,52 @@ struct NativeTabView: View {
     }
 
     // MARK: - iOS 26+ native Liquid Glass TabView
-    // This is the system's own tab bar — no custom capsule, no manual glassEffect.
-    // The system renders Liquid Glass automatically on iOS 26.
+    // System renders Liquid Glass automatically on iOS 26 — no manual glassEffect.
+    // Each tab's content is the SHARED WKWebView (no reload, preserves HTML state).
     @available(iOS 26.0, *)
     private var iOS26TabView: some View {
         TabView(selection: $selectedTab) {
-            // Each tab's content is a transparent placeholder.
-            // The actual WKWebView is hosted behind the TabView as a full-screen background
-            // (see NativeShellViewController). This keeps a single WKWebView instance
-            // and avoids reloads — we just notify JS to switch modules.
-            // The placeholder exists so TabView can manage safe area and tab bar layout.
             Tab("Home", systemImage: AppTab.home.systemImage, value: .home) {
-                tabPlaceholder(for: .home)
+                SharedWebViewContainer(tab: .home)
             }
             Tab("Study", systemImage: AppTab.study.systemImage, value: .study) {
-                tabPlaceholder(for: .study)
+                SharedWebViewContainer(tab: .study)
             }
             Tab("Practice", systemImage: AppTab.practice.systemImage, value: .practice) {
-                tabPlaceholder(for: .practice)
+                SharedWebViewContainer(tab: .practice)
             }
             Tab("Planner", systemImage: AppTab.planner.systemImage, value: .planner) {
-                tabPlaceholder(for: .planner)
+                SharedWebViewContainer(tab: .planner)
             }
         }
-        // Kumone uses .tabBarMinimizeBehavior(.onScrollDown) with ScrollView content.
-        // For WKWebView, the scroll is inside the WebView, not SwiftUI, so the system
-        // cannot detect scroll to auto-minimize. We keep the bar always visible to
-        // avoid a broken minimize animation. See NOTES below.
+        // WKWebView's scroll is inside its own UIScrollView, not SwiftUI, so system
+        // cannot auto-minimize on scroll. Keep bar always visible.
         .tabBarMinimizeBehavior(.never)
-        // Kumone also uses .tabViewBottomAccessory for the mini-player.
-        // We don't need a bottom accessory for the study app, but we keep the
-        // modifier available for future use (e.g., now-playing or quick actions).
-        // Leaving it empty means no extra accessory — just the tab bar itself.
         .tint(Color.accentColor)
     }
 
-    // Transparent placeholder for each tab.
-    // The system needs some view to define the tab's content area.
-    // We use a clear background so the underlying WKWebView shows through.
-    // Safe area is handled by the TabView's own layout; we don't add extra padding.
     private func tabPlaceholder(for tab: AppTab) -> some View {
+        // Kept for reference, not used in new design — WebView is now inside tabs
         Color.clear
             .ignoresSafeArea(.all, edges: .all)
-            .contentShape(Rectangle())
-            // Allow the tab to be interactive for accessibility
             .accessibilityLabel(tab.title)
-            .accessibilityAddTraits(tab == selectedTab ? .isSelected : [])
     }
 
     // MARK: - Legacy fallback for iOS 15–25
-    // Reuses the existing custom GlassTabBar capsule (not native Liquid Glass).
-    // On iOS 26 this fallback is never shown.
     private var legacyTabView: some View {
         ZStack(alignment: .bottom) {
-            // Same placeholder as above — WebView behind shows through
-            Color.clear
+            // Full-screen WebView behind
+            SharedWebViewContainer(tab: selectedTab)
+                .ignoresSafeArea()
 
-            // Floating custom capsule
+            // Floating custom capsule at bottom
             LegacyGlassTabHost(state: state, onSelect: { tab in
                 selectedTab = tab
                 onSelect(tab)
             })
             .padding(.bottom, 8)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
