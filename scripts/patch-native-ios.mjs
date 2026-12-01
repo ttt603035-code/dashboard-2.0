@@ -56,9 +56,6 @@ let sceneContent = fs.readFileSync(sceneDelegatePath, 'utf8');
 if (sceneContent.includes('NativeShellViewController')) {
   log('SceneDelegate already patched');
 } else {
-  // Replace rootViewController assignment
-  // Original: window?.rootViewController = CAPBridgeViewController()
-  // We replace with NativeShellViewController()
   const orig = 'window?.rootViewController = CAPBridgeViewController()';
   if (!sceneContent.includes(orig)) {
     console.error('SceneDelegate.swift does not contain expected line: ' + orig);
@@ -66,8 +63,6 @@ if (sceneContent.includes('NativeShellViewController')) {
     process.exit(1);
   }
   sceneContent = sceneContent.replace(orig, 'window?.rootViewController = NativeShellViewController()');
-  // Ensure import is present (Capacitor already imported)
-  // Add comment header
   sceneContent = '// Patched for Native Liquid Glass shell — SwiftUI bottom nav\n' + sceneContent;
   fs.writeFileSync(sceneDelegatePath, sceneContent, 'utf8');
   log('patched SceneDelegate.swift to use NativeShellViewController');
@@ -84,7 +79,6 @@ let pbx = fs.readFileSync(pbxPath, 'utf8');
 if (pbx.includes('NativeGlassTabBar.swift')) {
   log('project.pbxproj already contains native files — skipping');
 } else {
-  // For each file, generate IDs and insert entries
   const entries = filesToAdd.map(fname => {
     const fileRefId = generateId();
     const buildFileId = generateId();
@@ -99,45 +93,54 @@ if (pbx.includes('NativeGlassTabBar.swift')) {
   const fileRefEntries = entries.map(e => `\t\t${e.fileRefId} /* ${e.fname} */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ${e.fname}; sourceTree = "<group>"; };`).join('\n');
   pbx = pbx.replace('/* End PBXFileReference section */', fileRefEntries + '\n/* End PBXFileReference section */');
 
-  // Add to PBXGroup App children (find the App group definition)
-  // Pattern: 504EC3061FED79650016851F /* App */ = { isa = PBXGroup; children = ( ... ); path = App;
-  // We'll insert new file refs into that children list
-  const appGroupId = '504EC3061FED79650016851F'; // stable ID from template
-  // Find the group block and inject
-  const groupRegex = new RegExp(`(${appGroupId} /\\* App \\*/ = \\{[\\s\\S]*?children = \\()([\\s\\S]*?)(\\);[\\s\\S]*?path = App;)`, 'm');
-  const groupMatch = pbx.match(groupRegex);
+  // Add to PBXGroup App children — find dynamically by searching for "path = App;" group
+  // The App group block looks like: <ID> /* App */ = { isa = PBXGroup; children = ( ... ); path = App; ...
+  // We find it via regex that doesn't rely on hard-coded ID.
+  const appGroupRegex = /([0-9A-F]{24} \/\* App \*\/ = \{[^}]*?children = \()([\s\S]*?)(\);\s*[^}]*?path = App;)/m;
+  const groupMatch = pbx.match(appGroupRegex);
   if (!groupMatch) {
-    console.error('Could not locate App group in pbxproj');
+    console.error('Could not locate App group in pbxproj (dynamic search failed)');
+    // Debug dump around App
+    const idx = pbx.indexOf('/* App */');
+    console.error(pbx.slice(Math.max(0, idx-500), idx+800));
     process.exit(1);
   }
   const existingChildren = groupMatch[2];
   const newChildren = entries.map(e => `\t\t\t\t${e.fileRefId} /* ${e.fname} */,`).join('\n');
   const updatedChildren = existingChildren.trimEnd() + '\n' + newChildren + '\n';
-  pbx = pbx.replace(groupRegex, `$1${updatedChildren}$3`);
+  pbx = pbx.replace(appGroupRegex, `$1${updatedChildren}$3`);
+  log('added files to App PBXGroup');
 
-  // Add to PBXSourcesBuildPhase files — simple string splice (robust to whitespace)
-  const sourcesId = '504EC3001FED79650016851F /* Sources */';
-  const sourcesStart = pbx.indexOf(sourcesId);
-  if (sourcesStart === -1) {
-    console.error('Could not locate Sources build phase id');
+  // Add to PBXSourcesBuildPhase files — dynamically locate the App target's Sources phase
+  // Find all PBXSourcesBuildPhase blocks: "<ID> /* Sources */ = { isa = PBXSourcesBuildPhase; files = ( ... ); runOnlyForDeploymentPostprocessing = 0; }"
+  // There may be multiple (for App and for Tests). We want the one whose parent target is App.
+  // Heuristic: pick the first Sources block that is before the first PBXNativeTarget "App" or just pick the first one that contains common App files like AppDelegate.swift in its files list.
+  // Simpler: find all Sources blocks, pick the one with most files or that contains AppDelegate.swift
+  const sourcesRegex = /([0-9A-F]{24} \/\* Sources \*\/ = \{\s*isa = PBXSourcesBuildPhase;[\s\S]*?files = \()([\s\S]*?)(\);\s*runOnlyForDeploymentPostprocessing)/g;
+  let sourcesMatches = [...pbx.matchAll(sourcesRegex)];
+  if (sourcesMatches.length === 0) {
+    console.error('Could not locate PBXSourcesBuildPhase');
     process.exit(1);
   }
-  // Find "files = (" after that id, then find the closing ");" that ends the files list
-  const filesKey = 'files = (';
-  const filesStart = pbx.indexOf(filesKey , sourcesStart);
-  if (filesStart === -1) { console.error('files = ( not found in Sources phase'); process.exit(1); }
-  const filesListStart = filesStart + filesKey.length;
-  // Find the matching closing for files list: first occurrence of "\n\t\t\t);" after filesStart
-  // In template it's "\n\t\t\t);" on its own line
-  let filesEnd = pbx.indexOf('\n\t\t\t);', filesListStart);
-  if (filesEnd === -1) {
-    // fallback: generic search for ");"
-    filesEnd = pbx.indexOf(');', filesListStart);
-    if (filesEnd === -1) { console.error('Could not find end of files list'); process.exit(1); }
+  // Pick the match whose files section contains AppDelegate.swift (the main App target)
+  let chosen = null;
+  for (const m of sourcesMatches) {
+    if (m[2].includes('AppDelegate.swift') || m[2].includes('SceneDelegate.swift')) {
+      chosen = m;
+      break;
+    }
   }
+  if (!chosen) chosen = sourcesMatches[0];
+  console.log(`  found ${sourcesMatches.length} Sources phase(s), using ${chosen[1].trim().slice(0,40)}...`);
+
+  const filesList = chosen[2];
   const sourcesBuildEntries = entries.map(e => `\t\t\t\t${e.buildFileId} /* ${e.fname} in Sources */,`).join('\n');
-  // Insert before the closing line
-  pbx = pbx.slice(0, filesEnd) + '\n' + sourcesBuildEntries + pbx.slice(filesEnd);
+  // Insert before closing ");"
+  // We need to replace only this occurrence, not all
+  const fullBlock = chosen[0];
+  const newBlock = fullBlock.replace(filesList, filesList.trimEnd() + '\n' + sourcesBuildEntries + '\n');
+  pbx = pbx.replace(fullBlock, newBlock);
+  log('added files to PBXSourcesBuildPhase');
 
   fs.writeFileSync(pbxPath, pbx, 'utf8');
   log('patched project.pbxproj with ' + filesToAdd.join(', '));
@@ -150,6 +153,10 @@ for (const f of filesToAdd) {
     console.error('Verification failed: ' + f + ' not in pbxproj');
     process.exit(1);
   }
+}
+// Extra check: ensure they are in Sources, not just Resources
+if (!finalPbx.match(/PBXSourcesBuildPhase[\s\S]*?NativeGlassTabBar\.swift[\s\S]*?runOnlyForDeploymentPostprocessing/)) {
+  console.error('WARNING: NativeGlassTabBar not found in Sources phase (might be in Resources)');
 }
 log('verification ok — native Swift files registered in Xcode project');
 
