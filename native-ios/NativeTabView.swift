@@ -26,12 +26,8 @@ struct NativeTabView: View {
                 selectedTab = newValue
             }
         }
-        // Sync SwiftUI tab change -> navState + JS
-        .onChange(of: selectedTab) { _, newValue in
-            if state.selected != newValue {
-                // Optimistically update navState (JS will confirm via navSync)
-                // We don't animate here; navSync from JS will animate the lens if needed
-            }
+        // Sync SwiftUI tab change -> JS
+        .onChange(of: selectedTab) { newValue in
             onSelect(newValue)
         }
         .onAppear {
