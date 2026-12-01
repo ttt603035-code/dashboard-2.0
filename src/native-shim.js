@@ -14,6 +14,14 @@
   'use strict';
   var cap = window.Capacitor;
   var isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+  // Native shell marker — allows CSS to hide the HTML bottom bar in the SwiftUI app
+  // while keeping it for Safari / home-screen web version
+  try {
+    if (isNative) {
+      document.documentElement.setAttribute('data-native-shell', 'true');
+      document.documentElement.classList.add('native-shell');
+    }
+  } catch (e) { /* ignore */ }
   if (!isNative) return;
 
   function plugin(name) {
