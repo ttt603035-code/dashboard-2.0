@@ -1,0 +1,585 @@
+PASS sidebar :: sidebar inventory identical before/after: {"modules":["home","weekly_planner","roadmap","study_calendar","quiz","reading","progress_check","review","translation_journal"],"actions":["settings"],"subjects":["english","chinese","politic","collegeEnglish","all"],"sections":["Planning","Practice","Study Resource","System","Progress"],"progressItems":4,"brand":"Study Hub"}
+PASS iPhone15Pro-portrait/light :: no uncaught JS errors
+PASS iPhone15Pro-portrait/light :: .app fills viewport (852 vs 852)
+PASS iPhone15Pro-portrait/light :: no page-level overflow/white gap (scroll 393x852)
+PASS iPhone15Pro-portrait/light :: header starts at y=0 (background reaches the very top)
+PASS iPhone15Pro-portrait/light :: header content clears status bar/island (btn y=70 >= 59)
+PASS iPhone15Pro-portrait/light :: tab bar above home indicator (bottom 808 <= 818)
+PASS iPhone15Pro-portrait/light :: tab bar inside left/right safe area
+PASS iPhone15Pro-portrait/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPhone15Pro-portrait/light :: content bottom padding 128 clears the bar
+PASS iPhone15Pro-portrait/light :: tab home -> module home, highlighted home
+PASS iPhone15Pro-portrait/light :: tab study -> module resources, highlighted study
+PASS iPhone15Pro-portrait/light :: tab practice -> module quiz, highlighted practice
+PASS iPhone15Pro-portrait/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15Pro-portrait/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15Pro-portrait/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15Pro-portrait/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15Pro-portrait/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15Pro-portrait/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15Pro-portrait/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15Pro-portrait/light :: Practice tab returns to last-used page
+PASS iPhone15Pro-portrait/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15Pro-portrait/light :: Planner chip 0 -> study_calendar
+PASS iPhone15Pro-portrait/light :: Planner chip 1 -> weekly_planner
+PASS iPhone15Pro-portrait/light :: Planner chip 2 -> roadmap
+PASS iPhone15Pro-portrait/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15Pro-portrait/light :: Study chip 0 -> subject english
+PASS iPhone15Pro-portrait/light :: Study chip 1 -> subject chinese
+PASS iPhone15Pro-portrait/light :: Study chip 2 -> subject politic
+PASS iPhone15Pro-portrait/light :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15Pro-portrait/light :: Study chip 4 -> subject all
+PASS iPhone15Pro-portrait/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15Pro-portrait/light :: drawer closed by default on phone-size
+PASS iPhone15Pro-portrait/light :: menu button opens drawer; content clears status bar (padTop 75)
+PASS iPhone15Pro-portrait/light :: scrim shown behind drawer
+PASS iPhone15Pro-portrait/light :: all 15 sidebar items present in drawer
+PASS iPhone15Pro-portrait/light :: swipe-left closes drawer
+PASS iPhone15Pro-portrait/light :: tap on scrim closes drawer
+PASS iPhone15Pro-portrait/light :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhone15Pro-portrait/dark :: no uncaught JS errors
+PASS iPhone15Pro-portrait/dark :: .app fills viewport (852 vs 852)
+PASS iPhone15Pro-portrait/dark :: no page-level overflow/white gap (scroll 393x852)
+PASS iPhone15Pro-portrait/dark :: header starts at y=0 (background reaches the very top)
+PASS iPhone15Pro-portrait/dark :: header content clears status bar/island (btn y=70 >= 59)
+PASS iPhone15Pro-portrait/dark :: tab bar above home indicator (bottom 808 <= 818)
+PASS iPhone15Pro-portrait/dark :: tab bar inside left/right safe area
+PASS iPhone15Pro-portrait/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPhone15Pro-portrait/dark :: content bottom padding 128 clears the bar
+PASS iPhone15Pro-portrait/dark :: tab home -> module home, highlighted home
+PASS iPhone15Pro-portrait/dark :: tab study -> module resources, highlighted study
+PASS iPhone15Pro-portrait/dark :: tab practice -> module quiz, highlighted practice
+PASS iPhone15Pro-portrait/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15Pro-portrait/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15Pro-portrait/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15Pro-portrait/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15Pro-portrait/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15Pro-portrait/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15Pro-portrait/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15Pro-portrait/dark :: Practice tab returns to last-used page
+PASS iPhone15Pro-portrait/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15Pro-portrait/dark :: Planner chip 0 -> study_calendar
+PASS iPhone15Pro-portrait/dark :: Planner chip 1 -> weekly_planner
+PASS iPhone15Pro-portrait/dark :: Planner chip 2 -> roadmap
+PASS iPhone15Pro-portrait/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15Pro-portrait/dark :: Study chip 0 -> subject english
+PASS iPhone15Pro-portrait/dark :: Study chip 1 -> subject chinese
+PASS iPhone15Pro-portrait/dark :: Study chip 2 -> subject politic
+PASS iPhone15Pro-portrait/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15Pro-portrait/dark :: Study chip 4 -> subject all
+PASS iPhone15Pro-portrait/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15Pro-portrait/dark :: drawer closed by default on phone-size
+PASS iPhone15Pro-portrait/dark :: menu button opens drawer; content clears status bar (padTop 75)
+PASS iPhone15Pro-portrait/dark :: scrim shown behind drawer
+PASS iPhone15Pro-portrait/dark :: all 15 sidebar items present in drawer
+PASS iPhone15Pro-portrait/dark :: swipe-left closes drawer
+PASS iPhone15Pro-portrait/dark :: tap on scrim closes drawer
+PASS iPhone15Pro-portrait/dark :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhoneSE-portrait/light :: no uncaught JS errors
+PASS iPhoneSE-portrait/light :: .app fills viewport (667 vs 667)
+PASS iPhoneSE-portrait/light :: no page-level overflow/white gap (scroll 375x667)
+PASS iPhoneSE-portrait/light :: header starts at y=0 (background reaches the very top)
+PASS iPhoneSE-portrait/light :: header content clears status bar/island (btn y=31 >= 20)
+PASS iPhoneSE-portrait/light :: tab bar above home indicator (bottom 657 <= 667)
+PASS iPhoneSE-portrait/light :: tab bar inside left/right safe area
+PASS iPhoneSE-portrait/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPhoneSE-portrait/light :: content bottom padding 94 clears the bar
+PASS iPhoneSE-portrait/light :: tab home -> module home, highlighted home
+PASS iPhoneSE-portrait/light :: tab study -> module resources, highlighted study
+PASS iPhoneSE-portrait/light :: tab practice -> module quiz, highlighted practice
+PASS iPhoneSE-portrait/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPhoneSE-portrait/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhoneSE-portrait/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhoneSE-portrait/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhoneSE-portrait/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhoneSE-portrait/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhoneSE-portrait/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhoneSE-portrait/light :: Practice tab returns to last-used page
+PASS iPhoneSE-portrait/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhoneSE-portrait/light :: Planner chip 0 -> study_calendar
+PASS iPhoneSE-portrait/light :: Planner chip 1 -> weekly_planner
+PASS iPhoneSE-portrait/light :: Planner chip 2 -> roadmap
+PASS iPhoneSE-portrait/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhoneSE-portrait/light :: Study chip 0 -> subject english
+PASS iPhoneSE-portrait/light :: Study chip 1 -> subject chinese
+PASS iPhoneSE-portrait/light :: Study chip 2 -> subject politic
+PASS iPhoneSE-portrait/light :: Study chip 3 -> subject collegeEnglish
+PASS iPhoneSE-portrait/light :: Study chip 4 -> subject all
+PASS iPhoneSE-portrait/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhoneSE-portrait/light :: drawer closed by default on phone-size
+PASS iPhoneSE-portrait/light :: menu button opens drawer; content clears status bar (padTop 36)
+PASS iPhoneSE-portrait/light :: scrim shown behind drawer
+PASS iPhoneSE-portrait/light :: all 15 sidebar items present in drawer
+PASS iPhoneSE-portrait/light :: swipe-left closes drawer
+PASS iPhoneSE-portrait/light :: tap on scrim closes drawer
+PASS iPhoneSE-portrait/light :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhoneSE-portrait/dark :: no uncaught JS errors
+PASS iPhoneSE-portrait/dark :: .app fills viewport (667 vs 667)
+PASS iPhoneSE-portrait/dark :: no page-level overflow/white gap (scroll 375x667)
+PASS iPhoneSE-portrait/dark :: header starts at y=0 (background reaches the very top)
+PASS iPhoneSE-portrait/dark :: header content clears status bar/island (btn y=31 >= 20)
+PASS iPhoneSE-portrait/dark :: tab bar above home indicator (bottom 657 <= 667)
+PASS iPhoneSE-portrait/dark :: tab bar inside left/right safe area
+PASS iPhoneSE-portrait/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPhoneSE-portrait/dark :: content bottom padding 94 clears the bar
+PASS iPhoneSE-portrait/dark :: tab home -> module home, highlighted home
+PASS iPhoneSE-portrait/dark :: tab study -> module resources, highlighted study
+PASS iPhoneSE-portrait/dark :: tab practice -> module quiz, highlighted practice
+PASS iPhoneSE-portrait/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPhoneSE-portrait/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhoneSE-portrait/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhoneSE-portrait/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhoneSE-portrait/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhoneSE-portrait/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhoneSE-portrait/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhoneSE-portrait/dark :: Practice tab returns to last-used page
+PASS iPhoneSE-portrait/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhoneSE-portrait/dark :: Planner chip 0 -> study_calendar
+PASS iPhoneSE-portrait/dark :: Planner chip 1 -> weekly_planner
+PASS iPhoneSE-portrait/dark :: Planner chip 2 -> roadmap
+PASS iPhoneSE-portrait/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhoneSE-portrait/dark :: Study chip 0 -> subject english
+PASS iPhoneSE-portrait/dark :: Study chip 1 -> subject chinese
+PASS iPhoneSE-portrait/dark :: Study chip 2 -> subject politic
+PASS iPhoneSE-portrait/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPhoneSE-portrait/dark :: Study chip 4 -> subject all
+PASS iPhoneSE-portrait/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhoneSE-portrait/dark :: drawer closed by default on phone-size
+PASS iPhoneSE-portrait/dark :: menu button opens drawer; content clears status bar (padTop 36)
+PASS iPhoneSE-portrait/dark :: scrim shown behind drawer
+PASS iPhoneSE-portrait/dark :: all 15 sidebar items present in drawer
+PASS iPhoneSE-portrait/dark :: swipe-left closes drawer
+PASS iPhoneSE-portrait/dark :: tap on scrim closes drawer
+PASS iPhoneSE-portrait/dark :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhone15ProMax-portrait/light :: no uncaught JS errors
+PASS iPhone15ProMax-portrait/light :: .app fills viewport (932 vs 932)
+PASS iPhone15ProMax-portrait/light :: no page-level overflow/white gap (scroll 430x932)
+PASS iPhone15ProMax-portrait/light :: header starts at y=0 (background reaches the very top)
+PASS iPhone15ProMax-portrait/light :: header content clears status bar/island (btn y=70 >= 59)
+PASS iPhone15ProMax-portrait/light :: tab bar above home indicator (bottom 888 <= 898)
+PASS iPhone15ProMax-portrait/light :: tab bar inside left/right safe area
+PASS iPhone15ProMax-portrait/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPhone15ProMax-portrait/light :: content bottom padding 128 clears the bar
+PASS iPhone15ProMax-portrait/light :: tab home -> module home, highlighted home
+PASS iPhone15ProMax-portrait/light :: tab study -> module resources, highlighted study
+PASS iPhone15ProMax-portrait/light :: tab practice -> module quiz, highlighted practice
+PASS iPhone15ProMax-portrait/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15ProMax-portrait/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15ProMax-portrait/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15ProMax-portrait/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15ProMax-portrait/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15ProMax-portrait/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15ProMax-portrait/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15ProMax-portrait/light :: Practice tab returns to last-used page
+PASS iPhone15ProMax-portrait/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15ProMax-portrait/light :: Planner chip 0 -> study_calendar
+PASS iPhone15ProMax-portrait/light :: Planner chip 1 -> weekly_planner
+PASS iPhone15ProMax-portrait/light :: Planner chip 2 -> roadmap
+PASS iPhone15ProMax-portrait/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15ProMax-portrait/light :: Study chip 0 -> subject english
+PASS iPhone15ProMax-portrait/light :: Study chip 1 -> subject chinese
+PASS iPhone15ProMax-portrait/light :: Study chip 2 -> subject politic
+PASS iPhone15ProMax-portrait/light :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15ProMax-portrait/light :: Study chip 4 -> subject all
+PASS iPhone15ProMax-portrait/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15ProMax-portrait/light :: drawer closed by default on phone-size
+PASS iPhone15ProMax-portrait/light :: menu button opens drawer; content clears status bar (padTop 75)
+PASS iPhone15ProMax-portrait/light :: scrim shown behind drawer
+PASS iPhone15ProMax-portrait/light :: all 15 sidebar items present in drawer
+PASS iPhone15ProMax-portrait/light :: swipe-left closes drawer
+PASS iPhone15ProMax-portrait/light :: tap on scrim closes drawer
+PASS iPhone15ProMax-portrait/light :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhone15ProMax-portrait/dark :: no uncaught JS errors
+PASS iPhone15ProMax-portrait/dark :: .app fills viewport (932 vs 932)
+PASS iPhone15ProMax-portrait/dark :: no page-level overflow/white gap (scroll 430x932)
+PASS iPhone15ProMax-portrait/dark :: header starts at y=0 (background reaches the very top)
+PASS iPhone15ProMax-portrait/dark :: header content clears status bar/island (btn y=70 >= 59)
+PASS iPhone15ProMax-portrait/dark :: tab bar above home indicator (bottom 888 <= 898)
+PASS iPhone15ProMax-portrait/dark :: tab bar inside left/right safe area
+PASS iPhone15ProMax-portrait/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPhone15ProMax-portrait/dark :: content bottom padding 128 clears the bar
+PASS iPhone15ProMax-portrait/dark :: tab home -> module home, highlighted home
+PASS iPhone15ProMax-portrait/dark :: tab study -> module resources, highlighted study
+PASS iPhone15ProMax-portrait/dark :: tab practice -> module quiz, highlighted practice
+PASS iPhone15ProMax-portrait/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15ProMax-portrait/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15ProMax-portrait/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15ProMax-portrait/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15ProMax-portrait/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15ProMax-portrait/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15ProMax-portrait/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15ProMax-portrait/dark :: Practice tab returns to last-used page
+PASS iPhone15ProMax-portrait/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15ProMax-portrait/dark :: Planner chip 0 -> study_calendar
+PASS iPhone15ProMax-portrait/dark :: Planner chip 1 -> weekly_planner
+PASS iPhone15ProMax-portrait/dark :: Planner chip 2 -> roadmap
+PASS iPhone15ProMax-portrait/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15ProMax-portrait/dark :: Study chip 0 -> subject english
+PASS iPhone15ProMax-portrait/dark :: Study chip 1 -> subject chinese
+PASS iPhone15ProMax-portrait/dark :: Study chip 2 -> subject politic
+PASS iPhone15ProMax-portrait/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15ProMax-portrait/dark :: Study chip 4 -> subject all
+PASS iPhone15ProMax-portrait/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15ProMax-portrait/dark :: drawer closed by default on phone-size
+PASS iPhone15ProMax-portrait/dark :: menu button opens drawer; content clears status bar (padTop 75)
+PASS iPhone15ProMax-portrait/dark :: scrim shown behind drawer
+PASS iPhone15ProMax-portrait/dark :: all 15 sidebar items present in drawer
+PASS iPhone15ProMax-portrait/dark :: swipe-left closes drawer
+PASS iPhone15ProMax-portrait/dark :: tap on scrim closes drawer
+PASS iPhone15ProMax-portrait/dark :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPhone15Pro-landscape/light :: no uncaught JS errors
+PASS iPhone15Pro-landscape/light :: .app fills viewport (393 vs 393)
+PASS iPhone15Pro-landscape/light :: no page-level overflow/white gap (scroll 852x393)
+PASS iPhone15Pro-landscape/light :: header starts at y=0 (background reaches the very top)
+PASS iPhone15Pro-landscape/light :: header content clears status bar/island (btn y=11 >= 0)
+PASS iPhone15Pro-landscape/light :: tab bar above home indicator (bottom 362 <= 372)
+PASS iPhone15Pro-landscape/light :: tab bar inside left/right safe area
+PASS iPhone15Pro-landscape/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPhone15Pro-landscape/light :: content bottom padding 115 clears the bar
+PASS iPhone15Pro-landscape/light :: tab home -> module home, highlighted home
+PASS iPhone15Pro-landscape/light :: tab study -> module resources, highlighted study
+PASS iPhone15Pro-landscape/light :: tab practice -> module quiz, highlighted practice
+PASS iPhone15Pro-landscape/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15Pro-landscape/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15Pro-landscape/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15Pro-landscape/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15Pro-landscape/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15Pro-landscape/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15Pro-landscape/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15Pro-landscape/light :: Practice tab returns to last-used page
+PASS iPhone15Pro-landscape/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15Pro-landscape/light :: Planner chip 0 -> study_calendar
+PASS iPhone15Pro-landscape/light :: Planner chip 1 -> weekly_planner
+PASS iPhone15Pro-landscape/light :: Planner chip 2 -> roadmap
+PASS iPhone15Pro-landscape/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15Pro-landscape/light :: Study chip 0 -> subject english
+PASS iPhone15Pro-landscape/light :: Study chip 1 -> subject chinese
+PASS iPhone15Pro-landscape/light :: Study chip 2 -> subject politic
+PASS iPhone15Pro-landscape/light :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15Pro-landscape/light :: Study chip 4 -> subject all
+PASS iPhone15Pro-landscape/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15Pro-landscape/light :: fixed sidebar visible at 220px (x=59)
+PASS iPhone15Pro-landscape/light :: sidebar content clears status bar (padTop 16)
+PASS iPhone15Pro-landscape/light :: tab bar centred over content column, not under sidebar (cx 536)
+PASS iPhone15Pro-landscape/light :: sidebar collapse works, bar re-centres (cx 426)
+PASS iPhone15Pro-landscape/dark :: no uncaught JS errors
+PASS iPhone15Pro-landscape/dark :: .app fills viewport (393 vs 393)
+PASS iPhone15Pro-landscape/dark :: no page-level overflow/white gap (scroll 852x393)
+PASS iPhone15Pro-landscape/dark :: header starts at y=0 (background reaches the very top)
+PASS iPhone15Pro-landscape/dark :: header content clears status bar/island (btn y=11 >= 0)
+PASS iPhone15Pro-landscape/dark :: tab bar above home indicator (bottom 362 <= 372)
+PASS iPhone15Pro-landscape/dark :: tab bar inside left/right safe area
+PASS iPhone15Pro-landscape/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPhone15Pro-landscape/dark :: content bottom padding 115 clears the bar
+PASS iPhone15Pro-landscape/dark :: tab home -> module home, highlighted home
+PASS iPhone15Pro-landscape/dark :: tab study -> module resources, highlighted study
+PASS iPhone15Pro-landscape/dark :: tab practice -> module quiz, highlighted practice
+PASS iPhone15Pro-landscape/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPhone15Pro-landscape/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPhone15Pro-landscape/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPhone15Pro-landscape/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPhone15Pro-landscape/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPhone15Pro-landscape/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPhone15Pro-landscape/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPhone15Pro-landscape/dark :: Practice tab returns to last-used page
+PASS iPhone15Pro-landscape/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPhone15Pro-landscape/dark :: Planner chip 0 -> study_calendar
+PASS iPhone15Pro-landscape/dark :: Planner chip 1 -> weekly_planner
+PASS iPhone15Pro-landscape/dark :: Planner chip 2 -> roadmap
+PASS iPhone15Pro-landscape/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPhone15Pro-landscape/dark :: Study chip 0 -> subject english
+PASS iPhone15Pro-landscape/dark :: Study chip 1 -> subject chinese
+PASS iPhone15Pro-landscape/dark :: Study chip 2 -> subject politic
+PASS iPhone15Pro-landscape/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPhone15Pro-landscape/dark :: Study chip 4 -> subject all
+PASS iPhone15Pro-landscape/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPhone15Pro-landscape/dark :: fixed sidebar visible at 220px (x=59)
+PASS iPhone15Pro-landscape/dark :: sidebar content clears status bar (padTop 16)
+PASS iPhone15Pro-landscape/dark :: tab bar centred over content column, not under sidebar (cx 536)
+PASS iPhone15Pro-landscape/dark :: sidebar collapse works, bar re-centres (cx 426)
+PASS iPadMini-portrait/light :: no uncaught JS errors
+PASS iPadMini-portrait/light :: .app fills viewport (1133 vs 1133)
+PASS iPadMini-portrait/light :: no page-level overflow/white gap (scroll 744x1133)
+PASS iPadMini-portrait/light :: header starts at y=0 (background reaches the very top)
+PASS iPadMini-portrait/light :: header content clears status bar/island (btn y=35 >= 24)
+PASS iPadMini-portrait/light :: tab bar above home indicator (bottom 1103 <= 1113)
+PASS iPadMini-portrait/light :: tab bar inside left/right safe area
+PASS iPadMini-portrait/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPadMini-portrait/light :: content bottom padding 114 clears the bar
+PASS iPadMini-portrait/light :: tab home -> module home, highlighted home
+PASS iPadMini-portrait/light :: tab study -> module resources, highlighted study
+PASS iPadMini-portrait/light :: tab practice -> module quiz, highlighted practice
+PASS iPadMini-portrait/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPadMini-portrait/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadMini-portrait/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadMini-portrait/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadMini-portrait/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadMini-portrait/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadMini-portrait/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadMini-portrait/light :: Practice tab returns to last-used page
+PASS iPadMini-portrait/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadMini-portrait/light :: Planner chip 0 -> study_calendar
+PASS iPadMini-portrait/light :: Planner chip 1 -> weekly_planner
+PASS iPadMini-portrait/light :: Planner chip 2 -> roadmap
+PASS iPadMini-portrait/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadMini-portrait/light :: Study chip 0 -> subject english
+PASS iPadMini-portrait/light :: Study chip 1 -> subject chinese
+PASS iPadMini-portrait/light :: Study chip 2 -> subject politic
+PASS iPadMini-portrait/light :: Study chip 3 -> subject collegeEnglish
+PASS iPadMini-portrait/light :: Study chip 4 -> subject all
+PASS iPadMini-portrait/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadMini-portrait/light :: drawer closed by default on phone-size
+PASS iPadMini-portrait/light :: menu button opens drawer; content clears status bar (padTop 40)
+PASS iPadMini-portrait/light :: scrim shown behind drawer
+PASS iPadMini-portrait/light :: all 15 sidebar items present in drawer
+PASS iPadMini-portrait/light :: swipe-left closes drawer
+PASS iPadMini-portrait/light :: tap on scrim closes drawer
+PASS iPadMini-portrait/light :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPadMini-portrait/dark :: no uncaught JS errors
+PASS iPadMini-portrait/dark :: .app fills viewport (1133 vs 1133)
+PASS iPadMini-portrait/dark :: no page-level overflow/white gap (scroll 744x1133)
+PASS iPadMini-portrait/dark :: header starts at y=0 (background reaches the very top)
+PASS iPadMini-portrait/dark :: header content clears status bar/island (btn y=35 >= 24)
+PASS iPadMini-portrait/dark :: tab bar above home indicator (bottom 1103 <= 1113)
+PASS iPadMini-portrait/dark :: tab bar inside left/right safe area
+PASS iPadMini-portrait/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPadMini-portrait/dark :: content bottom padding 114 clears the bar
+PASS iPadMini-portrait/dark :: tab home -> module home, highlighted home
+PASS iPadMini-portrait/dark :: tab study -> module resources, highlighted study
+PASS iPadMini-portrait/dark :: tab practice -> module quiz, highlighted practice
+PASS iPadMini-portrait/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPadMini-portrait/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadMini-portrait/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadMini-portrait/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadMini-portrait/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadMini-portrait/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadMini-portrait/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadMini-portrait/dark :: Practice tab returns to last-used page
+PASS iPadMini-portrait/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadMini-portrait/dark :: Planner chip 0 -> study_calendar
+PASS iPadMini-portrait/dark :: Planner chip 1 -> weekly_planner
+PASS iPadMini-portrait/dark :: Planner chip 2 -> roadmap
+PASS iPadMini-portrait/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadMini-portrait/dark :: Study chip 0 -> subject english
+PASS iPadMini-portrait/dark :: Study chip 1 -> subject chinese
+PASS iPadMini-portrait/dark :: Study chip 2 -> subject politic
+PASS iPadMini-portrait/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPadMini-portrait/dark :: Study chip 4 -> subject all
+PASS iPadMini-portrait/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadMini-portrait/dark :: drawer closed by default on phone-size
+PASS iPadMini-portrait/dark :: menu button opens drawer; content clears status bar (padTop 40)
+PASS iPadMini-portrait/dark :: scrim shown behind drawer
+PASS iPadMini-portrait/dark :: all 15 sidebar items present in drawer
+PASS iPadMini-portrait/dark :: swipe-left closes drawer
+PASS iPadMini-portrait/dark :: tap on scrim closes drawer
+PASS iPadMini-portrait/dark :: sidebar item navigates, drawer auto-closes, tab bar follows (reading/practice)
+PASS iPadAir-portrait/light :: no uncaught JS errors
+PASS iPadAir-portrait/light :: .app fills viewport (1180 vs 1180)
+PASS iPadAir-portrait/light :: no page-level overflow/white gap (scroll 820x1180)
+PASS iPadAir-portrait/light :: header starts at y=0 (background reaches the very top)
+PASS iPadAir-portrait/light :: header content clears status bar/island (btn y=36 >= 24)
+PASS iPadAir-portrait/light :: tab bar above home indicator (bottom 1150 <= 1160)
+PASS iPadAir-portrait/light :: tab bar inside left/right safe area
+PASS iPadAir-portrait/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPadAir-portrait/light :: content bottom padding 114 clears the bar
+PASS iPadAir-portrait/light :: tab home -> module home, highlighted home
+PASS iPadAir-portrait/light :: tab study -> module resources, highlighted study
+PASS iPadAir-portrait/light :: tab practice -> module quiz, highlighted practice
+PASS iPadAir-portrait/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPadAir-portrait/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadAir-portrait/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadAir-portrait/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadAir-portrait/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadAir-portrait/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadAir-portrait/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadAir-portrait/light :: Practice tab returns to last-used page
+PASS iPadAir-portrait/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadAir-portrait/light :: Planner chip 0 -> study_calendar
+PASS iPadAir-portrait/light :: Planner chip 1 -> weekly_planner
+PASS iPadAir-portrait/light :: Planner chip 2 -> roadmap
+PASS iPadAir-portrait/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadAir-portrait/light :: Study chip 0 -> subject english
+PASS iPadAir-portrait/light :: Study chip 1 -> subject chinese
+PASS iPadAir-portrait/light :: Study chip 2 -> subject politic
+PASS iPadAir-portrait/light :: Study chip 3 -> subject collegeEnglish
+PASS iPadAir-portrait/light :: Study chip 4 -> subject all
+PASS iPadAir-portrait/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadAir-portrait/light :: fixed sidebar visible at 220px (x=0)
+PASS iPadAir-portrait/light :: sidebar content clears status bar (padTop 40)
+PASS iPadAir-portrait/light :: tab bar centred over content column, not under sidebar (cx 520)
+PASS iPadAir-portrait/light :: sidebar collapse works, bar re-centres (cx 410)
+PASS iPadAir-portrait/dark :: no uncaught JS errors
+PASS iPadAir-portrait/dark :: .app fills viewport (1180 vs 1180)
+PASS iPadAir-portrait/dark :: no page-level overflow/white gap (scroll 820x1180)
+PASS iPadAir-portrait/dark :: header starts at y=0 (background reaches the very top)
+PASS iPadAir-portrait/dark :: header content clears status bar/island (btn y=36 >= 24)
+PASS iPadAir-portrait/dark :: tab bar above home indicator (bottom 1150 <= 1160)
+PASS iPadAir-portrait/dark :: tab bar inside left/right safe area
+PASS iPadAir-portrait/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPadAir-portrait/dark :: content bottom padding 114 clears the bar
+PASS iPadAir-portrait/dark :: tab home -> module home, highlighted home
+PASS iPadAir-portrait/dark :: tab study -> module resources, highlighted study
+PASS iPadAir-portrait/dark :: tab practice -> module quiz, highlighted practice
+PASS iPadAir-portrait/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPadAir-portrait/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadAir-portrait/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadAir-portrait/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadAir-portrait/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadAir-portrait/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadAir-portrait/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadAir-portrait/dark :: Practice tab returns to last-used page
+PASS iPadAir-portrait/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadAir-portrait/dark :: Planner chip 0 -> study_calendar
+PASS iPadAir-portrait/dark :: Planner chip 1 -> weekly_planner
+PASS iPadAir-portrait/dark :: Planner chip 2 -> roadmap
+PASS iPadAir-portrait/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadAir-portrait/dark :: Study chip 0 -> subject english
+PASS iPadAir-portrait/dark :: Study chip 1 -> subject chinese
+PASS iPadAir-portrait/dark :: Study chip 2 -> subject politic
+PASS iPadAir-portrait/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPadAir-portrait/dark :: Study chip 4 -> subject all
+PASS iPadAir-portrait/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadAir-portrait/dark :: fixed sidebar visible at 220px (x=0)
+PASS iPadAir-portrait/dark :: sidebar content clears status bar (padTop 40)
+PASS iPadAir-portrait/dark :: tab bar centred over content column, not under sidebar (cx 520)
+PASS iPadAir-portrait/dark :: sidebar collapse works, bar re-centres (cx 410)
+PASS iPad11-landscape/light :: no uncaught JS errors
+PASS iPad11-landscape/light :: .app fills viewport (820 vs 820)
+PASS iPad11-landscape/light :: no page-level overflow/white gap (scroll 1180x820)
+PASS iPad11-landscape/light :: header starts at y=0 (background reaches the very top)
+PASS iPad11-landscape/light :: header content clears status bar/island (btn y=37 >= 24)
+PASS iPad11-landscape/light :: tab bar above home indicator (bottom 790 <= 800)
+PASS iPad11-landscape/light :: tab bar inside left/right safe area
+PASS iPad11-landscape/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPad11-landscape/light :: content bottom padding 114 clears the bar
+PASS iPad11-landscape/light :: tab home -> module home, highlighted home
+PASS iPad11-landscape/light :: tab study -> module resources, highlighted study
+PASS iPad11-landscape/light :: tab practice -> module quiz, highlighted practice
+PASS iPad11-landscape/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPad11-landscape/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPad11-landscape/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPad11-landscape/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPad11-landscape/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPad11-landscape/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPad11-landscape/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPad11-landscape/light :: Practice tab returns to last-used page
+PASS iPad11-landscape/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPad11-landscape/light :: Planner chip 0 -> study_calendar
+PASS iPad11-landscape/light :: Planner chip 1 -> weekly_planner
+PASS iPad11-landscape/light :: Planner chip 2 -> roadmap
+PASS iPad11-landscape/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPad11-landscape/light :: Study chip 0 -> subject english
+PASS iPad11-landscape/light :: Study chip 1 -> subject chinese
+PASS iPad11-landscape/light :: Study chip 2 -> subject politic
+PASS iPad11-landscape/light :: Study chip 3 -> subject collegeEnglish
+PASS iPad11-landscape/light :: Study chip 4 -> subject all
+PASS iPad11-landscape/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPad11-landscape/light :: fixed sidebar visible at 240px (x=0)
+PASS iPad11-landscape/light :: sidebar content clears status bar (padTop 40)
+PASS iPad11-landscape/light :: tab bar centred over content column, not under sidebar (cx 710)
+PASS iPad11-landscape/light :: sidebar collapse works, bar re-centres (cx 590)
+PASS iPad11-landscape/dark :: no uncaught JS errors
+PASS iPad11-landscape/dark :: .app fills viewport (820 vs 820)
+PASS iPad11-landscape/dark :: no page-level overflow/white gap (scroll 1180x820)
+PASS iPad11-landscape/dark :: header starts at y=0 (background reaches the very top)
+PASS iPad11-landscape/dark :: header content clears status bar/island (btn y=37 >= 24)
+PASS iPad11-landscape/dark :: tab bar above home indicator (bottom 790 <= 800)
+PASS iPad11-landscape/dark :: tab bar inside left/right safe area
+PASS iPad11-landscape/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPad11-landscape/dark :: content bottom padding 114 clears the bar
+PASS iPad11-landscape/dark :: tab home -> module home, highlighted home
+PASS iPad11-landscape/dark :: tab study -> module resources, highlighted study
+PASS iPad11-landscape/dark :: tab practice -> module quiz, highlighted practice
+PASS iPad11-landscape/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPad11-landscape/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPad11-landscape/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPad11-landscape/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPad11-landscape/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPad11-landscape/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPad11-landscape/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPad11-landscape/dark :: Practice tab returns to last-used page
+PASS iPad11-landscape/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPad11-landscape/dark :: Planner chip 0 -> study_calendar
+PASS iPad11-landscape/dark :: Planner chip 1 -> weekly_planner
+PASS iPad11-landscape/dark :: Planner chip 2 -> roadmap
+PASS iPad11-landscape/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPad11-landscape/dark :: Study chip 0 -> subject english
+PASS iPad11-landscape/dark :: Study chip 1 -> subject chinese
+PASS iPad11-landscape/dark :: Study chip 2 -> subject politic
+PASS iPad11-landscape/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPad11-landscape/dark :: Study chip 4 -> subject all
+PASS iPad11-landscape/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPad11-landscape/dark :: fixed sidebar visible at 240px (x=0)
+PASS iPad11-landscape/dark :: sidebar content clears status bar (padTop 40)
+PASS iPad11-landscape/dark :: tab bar centred over content column, not under sidebar (cx 710)
+PASS iPad11-landscape/dark :: sidebar collapse works, bar re-centres (cx 590)
+PASS iPadPro13-landscape/light :: no uncaught JS errors
+PASS iPadPro13-landscape/light :: .app fills viewport (1024 vs 1024)
+PASS iPadPro13-landscape/light :: no page-level overflow/white gap (scroll 1366x1024)
+PASS iPadPro13-landscape/light :: header starts at y=0 (background reaches the very top)
+PASS iPadPro13-landscape/light :: header content clears status bar/island (btn y=37 >= 24)
+PASS iPadPro13-landscape/light :: tab bar above home indicator (bottom 994 <= 1004)
+PASS iPadPro13-landscape/light :: tab bar inside left/right safe area
+PASS iPadPro13-landscape/light :: html/body background follows light (rgb(255, 255, 255))
+PASS iPadPro13-landscape/light :: content bottom padding 114 clears the bar
+PASS iPadPro13-landscape/light :: tab home -> module home, highlighted home
+PASS iPadPro13-landscape/light :: tab study -> module resources, highlighted study
+PASS iPadPro13-landscape/light :: tab practice -> module quiz, highlighted practice
+PASS iPadPro13-landscape/light :: tab planner -> module study_calendar, highlighted planner
+PASS iPadPro13-landscape/light :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadPro13-landscape/light :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadPro13-landscape/light :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadPro13-landscape/light :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadPro13-landscape/light :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadPro13-landscape/light :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadPro13-landscape/light :: Practice tab returns to last-used page
+PASS iPadPro13-landscape/light :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadPro13-landscape/light :: Planner chip 0 -> study_calendar
+PASS iPadPro13-landscape/light :: Planner chip 1 -> weekly_planner
+PASS iPadPro13-landscape/light :: Planner chip 2 -> roadmap
+PASS iPadPro13-landscape/light :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadPro13-landscape/light :: Study chip 0 -> subject english
+PASS iPadPro13-landscape/light :: Study chip 1 -> subject chinese
+PASS iPadPro13-landscape/light :: Study chip 2 -> subject politic
+PASS iPadPro13-landscape/light :: Study chip 3 -> subject collegeEnglish
+PASS iPadPro13-landscape/light :: Study chip 4 -> subject all
+PASS iPadPro13-landscape/light :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadPro13-landscape/light :: fixed sidebar visible at 240px (x=0)
+PASS iPadPro13-landscape/light :: sidebar content clears status bar (padTop 40)
+PASS iPadPro13-landscape/light :: tab bar centred over content column, not under sidebar (cx 803)
+PASS iPadPro13-landscape/light :: sidebar collapse works, bar re-centres (cx 683)
+PASS iPadPro13-landscape/dark :: no uncaught JS errors
+PASS iPadPro13-landscape/dark :: .app fills viewport (1024 vs 1024)
+PASS iPadPro13-landscape/dark :: no page-level overflow/white gap (scroll 1366x1024)
+PASS iPadPro13-landscape/dark :: header starts at y=0 (background reaches the very top)
+PASS iPadPro13-landscape/dark :: header content clears status bar/island (btn y=37 >= 24)
+PASS iPadPro13-landscape/dark :: tab bar above home indicator (bottom 994 <= 1004)
+PASS iPadPro13-landscape/dark :: tab bar inside left/right safe area
+PASS iPadPro13-landscape/dark :: html/body background follows dark (rgb(0, 0, 0))
+PASS iPadPro13-landscape/dark :: content bottom padding 114 clears the bar
+PASS iPadPro13-landscape/dark :: tab home -> module home, highlighted home
+PASS iPadPro13-landscape/dark :: tab study -> module resources, highlighted study
+PASS iPadPro13-landscape/dark :: tab practice -> module quiz, highlighted practice
+PASS iPadPro13-landscape/dark :: tab planner -> module study_calendar, highlighted planner
+PASS iPadPro13-landscape/dark :: Practice chips: Quiz Hub | Reading | Progress Check | Review | Translation Journal
+PASS iPadPro13-landscape/dark :: Practice chip 0 -> quiz (chip row present=true, selected=Quiz Hub)
+PASS iPadPro13-landscape/dark :: Practice chip 1 -> reading (chip row present=true, selected=Reading)
+PASS iPadPro13-landscape/dark :: Practice chip 2 -> progress_check (chip row present=true, selected=Progress Check)
+PASS iPadPro13-landscape/dark :: Practice chip 3 -> review (chip row present=true, selected=Review)
+PASS iPadPro13-landscape/dark :: Practice chip 4 -> translation_journal (chip row present=true, selected=Translation Journal)
+PASS iPadPro13-landscape/dark :: Practice tab returns to last-used page
+PASS iPadPro13-landscape/dark :: Planner chips: Calendar | Weekly AI Planner | Study Roadmap
+PASS iPadPro13-landscape/dark :: Planner chip 0 -> study_calendar
+PASS iPadPro13-landscape/dark :: Planner chip 1 -> weekly_planner
+PASS iPadPro13-landscape/dark :: Planner chip 2 -> roadmap
+PASS iPadPro13-landscape/dark :: Study chips (English | Chinese | Politics | College English | All) match sidebar subjects (english,chinese,politic,collegeEnglish,all)
+PASS iPadPro13-landscape/dark :: Study chip 0 -> subject english
+PASS iPadPro13-landscape/dark :: Study chip 1 -> subject chinese
+PASS iPadPro13-landscape/dark :: Study chip 2 -> subject politic
+PASS iPadPro13-landscape/dark :: Study chip 3 -> subject collegeEnglish
+PASS iPadPro13-landscape/dark :: Study chip 4 -> subject all
+PASS iPadPro13-landscape/dark :: localStorage: removed=[] added=[] (none created by the shell)
+PASS iPadPro13-landscape/dark :: fixed sidebar visible at 240px (x=0)
+PASS iPadPro13-landscape/dark :: sidebar content clears status bar (padTop 40)
+PASS iPadPro13-landscape/dark :: tab bar centred over content column, not under sidebar (cx 803)
+PASS iPadPro13-landscape/dark :: sidebar collapse works, bar re-centres (cx 683)

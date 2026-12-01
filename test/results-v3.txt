@@ -1,0 +1,450 @@
+PASS iPhone15Pro/light :: ⋯ button visible
+PASS iPhone15Pro/light :: four action buttons are NOT shown in the bar
+PASS iPhone15Pro/light :: top bar is one compact row (53px below the status bar)
+PASS iPhone15Pro/light :: title and search on the same row, search right of title (title 54-117, search 125-337)
+PASS iPhone15Pro/light :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone15Pro/light :: menu button left of title
+PASS iPhone15Pro/light :: no horizontal overflow (393/393)
+PASS iPhone15Pro/light :: long title handled: "Translation Journal" (title 132px, search 143px)
+PASS iPhone15Pro/light :: bar stays one row with long title
+PASS iPhone15Pro/light :: long title handled: "Weekly AI Planner" (title 124px, search 151px)
+PASS iPhone15Pro/light :: bar stays one row with long title
+PASS iPhone15Pro/light :: long title handled: "Study Resource" (title 108px, search 167px)
+PASS iPhone15Pro/light :: bar stays one row with long title
+PASS iPhone15Pro/light :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone15Pro/light :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone15Pro/light :: menu inside screen (x 131-381, bottom 313/852)
+PASS iPhone15Pro/light :: aria-expanded=true
+PASS iPhone15Pro/light :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone15Pro/light :: "Sync" -> __manualSync() called once
+PASS iPhone15Pro/light :: menu closes after "Sync"
+PASS iPhone15Pro/light :: "Refresh" -> refreshDashboard() called once
+PASS iPhone15Pro/light :: menu closes after "Refresh"
+PASS iPhone15Pro/light :: "Today" -> openTodayPanel() called once
+PASS iPhone15Pro/light :: menu closes after "Today"
+PASS iPhone15Pro/light :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone15Pro/light :: menu closes after "Study Suggest"
+PASS iPhone15Pro/light :: tap outside closes menu
+PASS iPhone15Pro/light :: Escape closes menu
+PASS iPhone15Pro/light :: global search accepts input and updates appState.searchQuery
+PASS iPhone15Pro/light :: no JS errors
+PASS iPhone15Pro/dark :: ⋯ button visible
+PASS iPhone15Pro/dark :: four action buttons are NOT shown in the bar
+PASS iPhone15Pro/dark :: top bar is one compact row (53px below the status bar)
+PASS iPhone15Pro/dark :: title and search on the same row, search right of title (title 54-117, search 125-337)
+PASS iPhone15Pro/dark :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone15Pro/dark :: menu button left of title
+PASS iPhone15Pro/dark :: no horizontal overflow (393/393)
+PASS iPhone15Pro/dark :: long title handled: "Translation Journal" (title 132px, search 143px)
+PASS iPhone15Pro/dark :: bar stays one row with long title
+PASS iPhone15Pro/dark :: long title handled: "Weekly AI Planner" (title 124px, search 151px)
+PASS iPhone15Pro/dark :: bar stays one row with long title
+PASS iPhone15Pro/dark :: long title handled: "Study Resource" (title 108px, search 167px)
+PASS iPhone15Pro/dark :: bar stays one row with long title
+PASS iPhone15Pro/dark :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone15Pro/dark :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone15Pro/dark :: menu inside screen (x 131-381, bottom 313/852)
+PASS iPhone15Pro/dark :: aria-expanded=true
+PASS iPhone15Pro/dark :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone15Pro/dark :: "Sync" -> __manualSync() called once
+PASS iPhone15Pro/dark :: menu closes after "Sync"
+PASS iPhone15Pro/dark :: "Refresh" -> refreshDashboard() called once
+PASS iPhone15Pro/dark :: menu closes after "Refresh"
+PASS iPhone15Pro/dark :: "Today" -> openTodayPanel() called once
+PASS iPhone15Pro/dark :: menu closes after "Today"
+PASS iPhone15Pro/dark :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone15Pro/dark :: menu closes after "Study Suggest"
+PASS iPhone15Pro/dark :: tap outside closes menu
+PASS iPhone15Pro/dark :: Escape closes menu
+PASS iPhone15Pro/dark :: global search accepts input and updates appState.searchQuery
+PASS iPhone15Pro/dark :: no JS errors
+PASS iPhoneSE/light :: ⋯ button visible
+PASS iPhoneSE/light :: four action buttons are NOT shown in the bar
+PASS iPhoneSE/light :: top bar is one compact row (53px below the status bar)
+PASS iPhoneSE/light :: title and search on the same row, search right of title (title 54-117, search 125-319)
+PASS iPhoneSE/light :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhoneSE/light :: menu button left of title
+PASS iPhoneSE/light :: no horizontal overflow (375/375)
+PASS iPhoneSE/light :: long title handled: "Translation Journal" (title 132px, search 125px)
+PASS iPhoneSE/light :: bar stays one row with long title
+PASS iPhoneSE/light :: long title handled: "Weekly AI Planner" (title 124px, search 133px)
+PASS iPhoneSE/light :: bar stays one row with long title
+PASS iPhoneSE/light :: long title handled: "Study Resource" (title 108px, search 149px)
+PASS iPhoneSE/light :: bar stays one row with long title
+PASS iPhoneSE/light :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhoneSE/light :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhoneSE/light :: menu inside screen (x 113-363, bottom 274/667)
+PASS iPhoneSE/light :: aria-expanded=true
+PASS iPhoneSE/light :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhoneSE/light :: "Sync" -> __manualSync() called once
+PASS iPhoneSE/light :: menu closes after "Sync"
+PASS iPhoneSE/light :: "Refresh" -> refreshDashboard() called once
+PASS iPhoneSE/light :: menu closes after "Refresh"
+PASS iPhoneSE/light :: "Today" -> openTodayPanel() called once
+PASS iPhoneSE/light :: menu closes after "Today"
+PASS iPhoneSE/light :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhoneSE/light :: menu closes after "Study Suggest"
+PASS iPhoneSE/light :: tap outside closes menu
+PASS iPhoneSE/light :: Escape closes menu
+PASS iPhoneSE/light :: global search accepts input and updates appState.searchQuery
+PASS iPhoneSE/light :: no JS errors
+PASS iPhoneSE/dark :: ⋯ button visible
+PASS iPhoneSE/dark :: four action buttons are NOT shown in the bar
+PASS iPhoneSE/dark :: top bar is one compact row (53px below the status bar)
+PASS iPhoneSE/dark :: title and search on the same row, search right of title (title 54-117, search 125-319)
+PASS iPhoneSE/dark :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhoneSE/dark :: menu button left of title
+PASS iPhoneSE/dark :: no horizontal overflow (375/375)
+PASS iPhoneSE/dark :: long title handled: "Translation Journal" (title 132px, search 125px)
+PASS iPhoneSE/dark :: bar stays one row with long title
+PASS iPhoneSE/dark :: long title handled: "Weekly AI Planner" (title 124px, search 133px)
+PASS iPhoneSE/dark :: bar stays one row with long title
+PASS iPhoneSE/dark :: long title handled: "Study Resource" (title 108px, search 149px)
+PASS iPhoneSE/dark :: bar stays one row with long title
+PASS iPhoneSE/dark :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhoneSE/dark :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhoneSE/dark :: menu inside screen (x 113-363, bottom 274/667)
+PASS iPhoneSE/dark :: aria-expanded=true
+PASS iPhoneSE/dark :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhoneSE/dark :: "Sync" -> __manualSync() called once
+PASS iPhoneSE/dark :: menu closes after "Sync"
+PASS iPhoneSE/dark :: "Refresh" -> refreshDashboard() called once
+PASS iPhoneSE/dark :: menu closes after "Refresh"
+PASS iPhoneSE/dark :: "Today" -> openTodayPanel() called once
+PASS iPhoneSE/dark :: menu closes after "Today"
+PASS iPhoneSE/dark :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhoneSE/dark :: menu closes after "Study Suggest"
+PASS iPhoneSE/dark :: tap outside closes menu
+PASS iPhoneSE/dark :: Escape closes menu
+PASS iPhoneSE/dark :: global search accepts input and updates appState.searchQuery
+PASS iPhoneSE/dark :: no JS errors
+PASS iPhone15ProMax/light :: ⋯ button visible
+PASS iPhone15ProMax/light :: four action buttons are NOT shown in the bar
+PASS iPhone15ProMax/light :: top bar is one compact row (53px below the status bar)
+PASS iPhone15ProMax/light :: title and search on the same row, search right of title (title 54-117, search 125-374)
+PASS iPhone15ProMax/light :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone15ProMax/light :: menu button left of title
+PASS iPhone15ProMax/light :: no horizontal overflow (430/430)
+PASS iPhone15ProMax/light :: long title handled: "Translation Journal" (title 132px, search 180px)
+PASS iPhone15ProMax/light :: bar stays one row with long title
+PASS iPhone15ProMax/light :: long title handled: "Weekly AI Planner" (title 124px, search 188px)
+PASS iPhone15ProMax/light :: bar stays one row with long title
+PASS iPhone15ProMax/light :: long title handled: "Study Resource" (title 108px, search 204px)
+PASS iPhone15ProMax/light :: bar stays one row with long title
+PASS iPhone15ProMax/light :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone15ProMax/light :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone15ProMax/light :: menu inside screen (x 168-418, bottom 313/932)
+PASS iPhone15ProMax/light :: aria-expanded=true
+PASS iPhone15ProMax/light :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone15ProMax/light :: "Sync" -> __manualSync() called once
+PASS iPhone15ProMax/light :: menu closes after "Sync"
+PASS iPhone15ProMax/light :: "Refresh" -> refreshDashboard() called once
+PASS iPhone15ProMax/light :: menu closes after "Refresh"
+PASS iPhone15ProMax/light :: "Today" -> openTodayPanel() called once
+PASS iPhone15ProMax/light :: menu closes after "Today"
+PASS iPhone15ProMax/light :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone15ProMax/light :: menu closes after "Study Suggest"
+PASS iPhone15ProMax/light :: tap outside closes menu
+PASS iPhone15ProMax/light :: Escape closes menu
+PASS iPhone15ProMax/light :: global search accepts input and updates appState.searchQuery
+PASS iPhone15ProMax/light :: no JS errors
+PASS iPhone15ProMax/dark :: ⋯ button visible
+PASS iPhone15ProMax/dark :: four action buttons are NOT shown in the bar
+PASS iPhone15ProMax/dark :: top bar is one compact row (53px below the status bar)
+PASS iPhone15ProMax/dark :: title and search on the same row, search right of title (title 54-117, search 125-374)
+PASS iPhone15ProMax/dark :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone15ProMax/dark :: menu button left of title
+PASS iPhone15ProMax/dark :: no horizontal overflow (430/430)
+PASS iPhone15ProMax/dark :: long title handled: "Translation Journal" (title 132px, search 180px)
+PASS iPhone15ProMax/dark :: bar stays one row with long title
+PASS iPhone15ProMax/dark :: long title handled: "Weekly AI Planner" (title 124px, search 188px)
+PASS iPhone15ProMax/dark :: bar stays one row with long title
+PASS iPhone15ProMax/dark :: long title handled: "Study Resource" (title 108px, search 204px)
+PASS iPhone15ProMax/dark :: bar stays one row with long title
+PASS iPhone15ProMax/dark :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone15ProMax/dark :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone15ProMax/dark :: menu inside screen (x 168-418, bottom 313/932)
+PASS iPhone15ProMax/dark :: aria-expanded=true
+PASS iPhone15ProMax/dark :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone15ProMax/dark :: "Sync" -> __manualSync() called once
+PASS iPhone15ProMax/dark :: menu closes after "Sync"
+PASS iPhone15ProMax/dark :: "Refresh" -> refreshDashboard() called once
+PASS iPhone15ProMax/dark :: menu closes after "Refresh"
+PASS iPhone15ProMax/dark :: "Today" -> openTodayPanel() called once
+PASS iPhone15ProMax/dark :: menu closes after "Today"
+PASS iPhone15ProMax/dark :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone15ProMax/dark :: menu closes after "Study Suggest"
+PASS iPhone15ProMax/dark :: tap outside closes menu
+PASS iPhone15ProMax/dark :: Escape closes menu
+PASS iPhone15ProMax/dark :: global search accepts input and updates appState.searchQuery
+PASS iPhone15ProMax/dark :: no JS errors
+PASS iPhone-landscape/light :: ⋯ button visible
+PASS iPhone-landscape/light :: four action buttons are NOT shown in the bar
+PASS iPhone-landscape/light :: top bar is one compact row (53px below the status bar)
+PASS iPhone-landscape/light :: title and search on the same row, search right of title (title 333-400, search 408-737)
+PASS iPhone-landscape/light :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone-landscape/light :: menu button left of title
+PASS iPhone-landscape/light :: no horizontal overflow (852/852)
+PASS iPhone-landscape/light :: long title handled: "Translation Journal" (title 142px, search 254px)
+PASS iPhone-landscape/light :: bar stays one row with long title
+PASS iPhone-landscape/light :: long title handled: "Weekly AI Planner" (title 133px, search 263px)
+PASS iPhone-landscape/light :: bar stays one row with long title
+PASS iPhone-landscape/light :: long title handled: "Study Resource" (title 116px, search 280px)
+PASS iPhone-landscape/light :: bar stays one row with long title
+PASS iPhone-landscape/light :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone-landscape/light :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone-landscape/light :: menu inside screen (x 531-781, bottom 254/393)
+PASS iPhone-landscape/light :: aria-expanded=true
+PASS iPhone-landscape/light :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone-landscape/light :: "Sync" -> __manualSync() called once
+PASS iPhone-landscape/light :: menu closes after "Sync"
+PASS iPhone-landscape/light :: "Refresh" -> refreshDashboard() called once
+PASS iPhone-landscape/light :: menu closes after "Refresh"
+PASS iPhone-landscape/light :: "Today" -> openTodayPanel() called once
+PASS iPhone-landscape/light :: menu closes after "Today"
+PASS iPhone-landscape/light :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone-landscape/light :: menu closes after "Study Suggest"
+PASS iPhone-landscape/light :: tap outside closes menu
+PASS iPhone-landscape/light :: Escape closes menu
+PASS iPhone-landscape/light :: global search accepts input and updates appState.searchQuery
+PASS iPhone-landscape/light :: no JS errors
+PASS iPhone-landscape/dark :: ⋯ button visible
+PASS iPhone-landscape/dark :: four action buttons are NOT shown in the bar
+PASS iPhone-landscape/dark :: top bar is one compact row (53px below the status bar)
+PASS iPhone-landscape/dark :: title and search on the same row, search right of title (title 333-400, search 408-737)
+PASS iPhone-landscape/dark :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone-landscape/dark :: menu button left of title
+PASS iPhone-landscape/dark :: no horizontal overflow (852/852)
+PASS iPhone-landscape/dark :: long title handled: "Translation Journal" (title 142px, search 254px)
+PASS iPhone-landscape/dark :: bar stays one row with long title
+PASS iPhone-landscape/dark :: long title handled: "Weekly AI Planner" (title 133px, search 263px)
+PASS iPhone-landscape/dark :: bar stays one row with long title
+PASS iPhone-landscape/dark :: long title handled: "Study Resource" (title 116px, search 280px)
+PASS iPhone-landscape/dark :: bar stays one row with long title
+PASS iPhone-landscape/dark :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone-landscape/dark :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone-landscape/dark :: menu inside screen (x 531-781, bottom 254/393)
+PASS iPhone-landscape/dark :: aria-expanded=true
+PASS iPhone-landscape/dark :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone-landscape/dark :: "Sync" -> __manualSync() called once
+PASS iPhone-landscape/dark :: menu closes after "Sync"
+PASS iPhone-landscape/dark :: "Refresh" -> refreshDashboard() called once
+PASS iPhone-landscape/dark :: menu closes after "Refresh"
+PASS iPhone-landscape/dark :: "Today" -> openTodayPanel() called once
+PASS iPhone-landscape/dark :: menu closes after "Today"
+PASS iPhone-landscape/dark :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone-landscape/dark :: menu closes after "Study Suggest"
+PASS iPhone-landscape/dark :: tap outside closes menu
+PASS iPhone-landscape/dark :: Escape closes menu
+PASS iPhone-landscape/dark :: global search accepts input and updates appState.searchQuery
+PASS iPhone-landscape/dark :: no JS errors
+PASS iPhone-landscape-SE/light :: ⋯ button visible
+PASS iPhone-landscape-SE/light :: four action buttons are NOT shown in the bar
+PASS iPhone-landscape-SE/light :: top bar is one compact row (53px below the status bar)
+PASS iPhone-landscape-SE/light :: title and search on the same row, search right of title (title 54-121, search 129-611)
+PASS iPhone-landscape-SE/light :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone-landscape-SE/light :: menu button left of title
+PASS iPhone-landscape-SE/light :: no horizontal overflow (667/667)
+PASS iPhone-landscape-SE/light :: long title handled: "Translation Journal" (title 142px, search 407px)
+PASS iPhone-landscape-SE/light :: bar stays one row with long title
+PASS iPhone-landscape-SE/light :: long title handled: "Weekly AI Planner" (title 133px, search 416px)
+PASS iPhone-landscape-SE/light :: bar stays one row with long title
+PASS iPhone-landscape-SE/light :: long title handled: "Study Resource" (title 116px, search 433px)
+PASS iPhone-landscape-SE/light :: bar stays one row with long title
+PASS iPhone-landscape-SE/light :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone-landscape-SE/light :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone-landscape-SE/light :: menu inside screen (x 405-655, bottom 254/375)
+PASS iPhone-landscape-SE/light :: aria-expanded=true
+PASS iPhone-landscape-SE/light :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone-landscape-SE/light :: "Sync" -> __manualSync() called once
+PASS iPhone-landscape-SE/light :: menu closes after "Sync"
+PASS iPhone-landscape-SE/light :: "Refresh" -> refreshDashboard() called once
+PASS iPhone-landscape-SE/light :: menu closes after "Refresh"
+PASS iPhone-landscape-SE/light :: "Today" -> openTodayPanel() called once
+PASS iPhone-landscape-SE/light :: menu closes after "Today"
+PASS iPhone-landscape-SE/light :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone-landscape-SE/light :: menu closes after "Study Suggest"
+PASS iPhone-landscape-SE/light :: tap outside closes menu
+PASS iPhone-landscape-SE/light :: Escape closes menu
+PASS iPhone-landscape-SE/light :: global search accepts input and updates appState.searchQuery
+PASS iPhone-landscape-SE/light :: no JS errors
+PASS iPhone-landscape-SE/dark :: ⋯ button visible
+PASS iPhone-landscape-SE/dark :: four action buttons are NOT shown in the bar
+PASS iPhone-landscape-SE/dark :: top bar is one compact row (53px below the status bar)
+PASS iPhone-landscape-SE/dark :: title and search on the same row, search right of title (title 54-121, search 129-611)
+PASS iPhone-landscape-SE/dark :: order: menu | title | search | ⋯ , nothing past the screen edge
+PASS iPhone-landscape-SE/dark :: menu button left of title
+PASS iPhone-landscape-SE/dark :: no horizontal overflow (667/667)
+PASS iPhone-landscape-SE/dark :: long title handled: "Translation Journal" (title 142px, search 407px)
+PASS iPhone-landscape-SE/dark :: bar stays one row with long title
+PASS iPhone-landscape-SE/dark :: long title handled: "Weekly AI Planner" (title 133px, search 416px)
+PASS iPhone-landscape-SE/dark :: bar stays one row with long title
+PASS iPhone-landscape-SE/dark :: long title handled: "Study Resource" (title 116px, search 433px)
+PASS iPhone-landscape-SE/dark :: bar stays one row with long title
+PASS iPhone-landscape-SE/dark :: menu opens with 4 tappable (>=40px) items: Waiting to sync | Refresh | Today | Study Suggest
+PASS iPhone-landscape-SE/dark :: every menu item is really hit-testable at its centre (not clipped/covered): true,true,true,true
+PASS iPhone-landscape-SE/dark :: menu inside screen (x 405-655, bottom 254/375)
+PASS iPhone-landscape-SE/dark :: aria-expanded=true
+PASS iPhone-landscape-SE/dark :: all four original functions exist: {"sync":true,"refresh":true,"today":true,"suggest":true}
+PASS iPhone-landscape-SE/dark :: "Sync" -> __manualSync() called once
+PASS iPhone-landscape-SE/dark :: menu closes after "Sync"
+PASS iPhone-landscape-SE/dark :: "Refresh" -> refreshDashboard() called once
+PASS iPhone-landscape-SE/dark :: menu closes after "Refresh"
+PASS iPhone-landscape-SE/dark :: "Today" -> openTodayPanel() called once
+PASS iPhone-landscape-SE/dark :: menu closes after "Today"
+PASS iPhone-landscape-SE/dark :: "Study Suggest" -> openStudySuggest() called once
+PASS iPhone-landscape-SE/dark :: menu closes after "Study Suggest"
+PASS iPhone-landscape-SE/dark :: tap outside closes menu
+PASS iPhone-landscape-SE/dark :: Escape closes menu
+PASS iPhone-landscape-SE/dark :: global search accepts input and updates appState.searchQuery
+PASS iPhone-landscape-SE/dark :: no JS errors
+PASS iPad10-portrait/light :: quiz: .topbar geometry identical to previous build
+PASS iPad10-portrait/light :: quiz: #topbarTitle geometry identical to previous build
+PASS iPad10-portrait/light :: quiz: .topbar-search geometry identical to previous build
+PASS iPad10-portrait/light :: quiz: .topbar-actions geometry identical to previous build
+PASS iPad10-portrait/light :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPad10-portrait/light :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-portrait/light :: home: .topbar geometry identical to previous build
+PASS iPad10-portrait/light :: home: #topbarTitle geometry identical to previous build
+PASS iPad10-portrait/light :: home: .topbar-search geometry identical to previous build
+PASS iPad10-portrait/light :: home: .topbar-actions geometry identical to previous build
+PASS iPad10-portrait/light :: home: #sync-top-btn geometry identical to previous build
+PASS iPad10-portrait/light :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-portrait/light :: ⋯ hidden
+PASS iPad10-portrait/light :: four action buttons shown directly
+PASS iPad10-portrait/dark :: quiz: .topbar geometry identical to previous build
+PASS iPad10-portrait/dark :: quiz: #topbarTitle geometry identical to previous build
+PASS iPad10-portrait/dark :: quiz: .topbar-search geometry identical to previous build
+PASS iPad10-portrait/dark :: quiz: .topbar-actions geometry identical to previous build
+PASS iPad10-portrait/dark :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPad10-portrait/dark :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-portrait/dark :: home: .topbar geometry identical to previous build
+PASS iPad10-portrait/dark :: home: #topbarTitle geometry identical to previous build
+PASS iPad10-portrait/dark :: home: .topbar-search geometry identical to previous build
+PASS iPad10-portrait/dark :: home: .topbar-actions geometry identical to previous build
+PASS iPad10-portrait/dark :: home: #sync-top-btn geometry identical to previous build
+PASS iPad10-portrait/dark :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-portrait/dark :: ⋯ hidden
+PASS iPad10-portrait/dark :: four action buttons shown directly
+PASS iPad10-landscape/light :: quiz: .topbar geometry identical to previous build
+PASS iPad10-landscape/light :: quiz: #topbarTitle geometry identical to previous build
+PASS iPad10-landscape/light :: quiz: .topbar-search geometry identical to previous build
+PASS iPad10-landscape/light :: quiz: .topbar-actions geometry identical to previous build
+PASS iPad10-landscape/light :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPad10-landscape/light :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-landscape/light :: home: .topbar geometry identical to previous build
+PASS iPad10-landscape/light :: home: #topbarTitle geometry identical to previous build
+PASS iPad10-landscape/light :: home: .topbar-search geometry identical to previous build
+PASS iPad10-landscape/light :: home: .topbar-actions geometry identical to previous build
+PASS iPad10-landscape/light :: home: #sync-top-btn geometry identical to previous build
+PASS iPad10-landscape/light :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-landscape/light :: ⋯ hidden
+PASS iPad10-landscape/light :: four action buttons shown directly
+PASS iPad10-landscape/dark :: quiz: .topbar geometry identical to previous build
+PASS iPad10-landscape/dark :: quiz: #topbarTitle geometry identical to previous build
+PASS iPad10-landscape/dark :: quiz: .topbar-search geometry identical to previous build
+PASS iPad10-landscape/dark :: quiz: .topbar-actions geometry identical to previous build
+PASS iPad10-landscape/dark :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPad10-landscape/dark :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-landscape/dark :: home: .topbar geometry identical to previous build
+PASS iPad10-landscape/dark :: home: #topbarTitle geometry identical to previous build
+PASS iPad10-landscape/dark :: home: .topbar-search geometry identical to previous build
+PASS iPad10-landscape/dark :: home: .topbar-actions geometry identical to previous build
+PASS iPad10-landscape/dark :: home: #sync-top-btn geometry identical to previous build
+PASS iPad10-landscape/dark :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPad10-landscape/dark :: ⋯ hidden
+PASS iPad10-landscape/dark :: four action buttons shown directly
+PASS iPadPro13-landscape/light :: quiz: .topbar geometry identical to previous build
+PASS iPadPro13-landscape/light :: quiz: #topbarTitle geometry identical to previous build
+PASS iPadPro13-landscape/light :: quiz: .topbar-search geometry identical to previous build
+PASS iPadPro13-landscape/light :: quiz: .topbar-actions geometry identical to previous build
+PASS iPadPro13-landscape/light :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPadPro13-landscape/light :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: .topbar geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: #topbarTitle geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: .topbar-search geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: .topbar-actions geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: #sync-top-btn geometry identical to previous build
+PASS iPadPro13-landscape/light :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPadPro13-landscape/light :: ⋯ hidden
+PASS iPadPro13-landscape/light :: four action buttons shown directly
+PASS iPadPro13-landscape/dark :: quiz: .topbar geometry identical to previous build
+PASS iPadPro13-landscape/dark :: quiz: #topbarTitle geometry identical to previous build
+PASS iPadPro13-landscape/dark :: quiz: .topbar-search geometry identical to previous build
+PASS iPadPro13-landscape/dark :: quiz: .topbar-actions geometry identical to previous build
+PASS iPadPro13-landscape/dark :: quiz: #sync-top-btn geometry identical to previous build
+PASS iPadPro13-landscape/dark :: quiz: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: .topbar geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: #topbarTitle geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: .topbar-search geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: .topbar-actions geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: #sync-top-btn geometry identical to previous build
+PASS iPadPro13-landscape/dark :: home: .topbar-actions .apple-btn:nth-child(4) geometry identical to previous build
+PASS iPadPro13-landscape/dark :: ⋯ hidden
+PASS iPadPro13-landscape/dark :: four action buttons shown directly
+PASS icons/light :: 4 icons: same stroke (2px), round caps+joins, no fill, same size 26px
+PASS icons/light :: inactive icon stroke is dark (rgb(29, 29, 31))
+PASS icons/dark :: 4 icons: same stroke (2px), round caps+joins, no fill, same size 26px
+PASS icons/dark :: inactive icon stroke is white (rgb(255, 255, 255))
+PASS accent/light :: settings shows 6 swatches: default,blue,purple,pink,green,brown
+PASS accent/light :: default selected initially
+PASS accent/light :: swatches >=28px (tappable)
+PASS accent/light :: accent row sits in the Appearance card (title "Accent Color")
+PASS accent/light :: click default: data-accent=null, stored=default, marker only on default
+PASS accent/light :: default: selected tab colour follows --accent (rgb(29, 29, 31))
+PASS accent/light :: default: primary button text contrast 16.83:1 (rgb(29, 29, 31) / rgb(255, 255, 255))
+PASS accent/light :: click blue: data-accent=blue, stored=blue, marker only on blue
+PASS accent/light :: blue: selected tab colour follows --accent (rgb(10, 102, 216))
+PASS accent/light :: blue: primary button text contrast 5.38:1 (rgb(10, 102, 216) / rgb(255, 255, 255))
+PASS accent/light :: blue: accent vs page background 5.38:1 (>=3 for UI)
+PASS accent/light :: click purple: data-accent=purple, stored=purple, marker only on purple
+PASS accent/light :: purple: selected tab colour follows --accent (rgb(122, 63, 214))
+PASS accent/light :: purple: primary button text contrast 5.98:1 (rgb(122, 63, 214) / rgb(255, 255, 255))
+PASS accent/light :: purple: accent vs page background 5.98:1 (>=3 for UI)
+PASS accent/light :: click pink: data-accent=pink, stored=pink, marker only on pink
+PASS accent/light :: pink: selected tab colour follows --accent (rgb(214, 51, 108))
+PASS accent/light :: pink: primary button text contrast 4.62:1 (rgb(214, 51, 108) / rgb(255, 255, 255))
+PASS accent/light :: pink: accent vs page background 4.62:1 (>=3 for UI)
+PASS accent/light :: click green: data-accent=green, stored=green, marker only on green
+PASS accent/light :: green: selected tab colour follows --accent (rgb(23, 128, 63))
+PASS accent/light :: green: primary button text contrast 5.00:1 (rgb(23, 128, 63) / rgb(255, 255, 255))
+PASS accent/light :: green: accent vs page background 5.00:1 (>=3 for UI)
+PASS accent/light :: click brown: data-accent=brown, stored=brown, marker only on brown
+PASS accent/light :: brown: selected tab colour follows --accent (rgb(139, 94, 60))
+PASS accent/light :: brown: primary button text contrast 5.58:1 (rgb(139, 94, 60) / rgb(255, 255, 255))
+PASS accent/light :: brown: accent vs page background 5.58:1 (>=3 for UI)
+PASS accent/dark :: settings shows 6 swatches: default,blue,purple,pink,green,brown
+PASS accent/dark :: default selected initially
+PASS accent/dark :: swatches >=28px (tappable)
+PASS accent/dark :: accent row sits in the Appearance card (title "Accent Color")
+PASS accent/dark :: click default: data-accent=null, stored=default, marker only on default
+PASS accent/dark :: default: selected tab colour follows --accent (rgb(255, 255, 255))
+PASS accent/dark :: default: primary button text contrast 17.01:1 (rgb(255, 255, 255) / rgb(28, 28, 30))
+PASS accent/dark :: click blue: data-accent=blue, stored=blue, marker only on blue
+PASS accent/dark :: blue: selected tab colour follows --accent (rgb(90, 169, 255))
+PASS accent/dark :: blue: primary button text contrast 6.93:1 (rgb(90, 169, 255) / rgb(28, 28, 30))
+PASS accent/dark :: blue: accent vs page background 8.55:1 (>=3 for UI)
+PASS accent/dark :: click purple: data-accent=purple, stored=purple, marker only on purple
+PASS accent/dark :: purple: selected tab colour follows --accent (rgb(181, 140, 255))
+PASS accent/dark :: purple: primary button text contrast 6.61:1 (rgb(181, 140, 255) / rgb(28, 28, 30))
+PASS accent/dark :: purple: accent vs page background 8.16:1 (>=3 for UI)
+PASS accent/dark :: click pink: data-accent=pink, stored=pink, marker only on pink
+PASS accent/dark :: pink: selected tab colour follows --accent (rgb(255, 122, 168))
+PASS accent/dark :: pink: primary button text contrast 6.97:1 (rgb(255, 122, 168) / rgb(28, 28, 30))
+PASS accent/dark :: pink: accent vs page background 8.60:1 (>=3 for UI)
+PASS accent/dark :: click green: data-accent=green, stored=green, marker only on green
+PASS accent/dark :: green: selected tab colour follows --accent (rgb(74, 222, 128))
+PASS accent/dark :: green: primary button text contrast 9.76:1 (rgb(74, 222, 128) / rgb(28, 28, 30))
+PASS accent/dark :: green: accent vs page background 12.05:1 (>=3 for UI)
+PASS accent/dark :: click brown: data-accent=brown, stored=brown, marker only on brown
+PASS accent/dark :: brown: selected tab colour follows --accent (rgb(210, 166, 121))
+PASS accent/dark :: brown: primary button text contrast 7.67:1 (rgb(210, 166, 121) / rgb(28, 28, 30))
+PASS accent/dark :: brown: accent vs page background 9.47:1 (>=3 for UI)
+PASS accent/reload :: accent still purple after reload
+PASS accent/reload :: applied while <head> is parsing, before <body> exists (no flash): {"v":"purple","bodyExists":false}
+PASS accent/reload :: one new independent key: studyhub_accent_color
+PASS accent/theme :: system dark picks the lighter purple variant (#B58CFF)
+PASS rotate :: 852x393: no overflow, .app fills viewport
+PASS rotate :: 393x852: no overflow, .app fills viewport
+PASS rotate :: 1180x820: no overflow, .app fills viewport
+PASS rotate :: 820x1180: no overflow, .app fills viewport
