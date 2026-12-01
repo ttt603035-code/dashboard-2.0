@@ -15,19 +15,23 @@ let nativeTabs: [NativeTab] = [
     NativeTab(id: "planner", label: "Planner", systemImage: "calendar")
 ]
 
-// MARK: - Shared state between UIKit bridge and SwiftUI
-class NativeNavState: ObservableObject {
+// MARK: - Legacy state (kept for backwards compat, not used in new TabView)
+// The canonical state is now in NativeAppTab.swift (AppTab-based)
+class NativeGlassLegacyState: ObservableObject {
     @Published var selected: String = "home"
     @Published var isKeyboardVisible: Bool = false
-    // Sidebar awareness for iPad layout: when sidebar is visible on regular width, offset the bar over the content column
     @Published var sidebarOffset: CGFloat = 0
 }
+
+// Alias for older code that still references NativeNavState as string-based
+// New code should use NativeNavState from NativeAppTab.swift (AppTab-based)
+typealias NativeNavState_Legacy = NativeGlassLegacyState
 
 // MARK: - Native Liquid Glass Tab Bar
 // Uses iOS 26+ Liquid Glass API exactly as required:
 // glassEffect(.regular, in: Capsule())
 struct NativeGlassTabBar: View {
-    @ObservedObject var state: NativeNavState
+    @ObservedObject var state: NativeGlassLegacyState
     var onSelect: (String) -> Void
 
     @Namespace private var lensNamespace
@@ -155,12 +159,11 @@ struct NativeGlassTabBar: View {
 }
 
 // MARK: - Preview (for local dev)
-// Minimal preview to verify glass appearance
 #if DEBUG
 struct NativeGlassTabBar_Previews: PreviewProvider {
     static var previews: some View {
         NativeGlassTabBar(state: {
-            let s = NativeNavState()
+            let s = NativeGlassLegacyState()
             s.selected = "study"
             return s
         }(), onSelect: { _ in })

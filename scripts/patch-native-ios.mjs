@@ -10,7 +10,7 @@ const pbxPath = path.join(process.cwd(), 'ios', 'App', 'App.xcodeproj', 'project
 const sceneDelegatePath = path.join(iosAppDir, 'SceneDelegate.swift');
 
 const nativeSrcDir = path.join(process.cwd(), 'native-ios');
-const filesToAdd = ['NativeGlassTabBar.swift', 'NativeShellViewController.swift'];
+const filesToAdd = ['NativeAppTab.swift', 'NativeTabView.swift', 'NativeGlassTabBar.swift', 'NativeShellViewController.swift'];
 
 function log(msg) { console.log(`  ✓ ${msg}`); }
 

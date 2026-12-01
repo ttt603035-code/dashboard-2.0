@@ -328,21 +328,31 @@ html .content{ overscroll-behavior-y: contain; }
 
 /* ==========================================================================
    Native SwiftUI shell — hide HTML bottom bar, keep content padding
-   When running inside the Capacitor native app, the bottom four tabs are
-   rendered by SwiftUI Liquid Glass (NativeGlassTabBar). We hide the HTML
-   replica to avoid two bars. Safari / PWA keeps the original bar.
+   - Legacy mode (iOS <26): custom capsule at 62px + gap + safe area
+   - New mode (iOS 26+): system TabView with native Liquid Glass (no capsule)
+   The tab bar is rendered by SwiftUI; HTML replica is hidden. Safari / PWA
+   keeps the original bar untouched.
    ========================================================================== */
 html[data-native-shell] .lg-nav,
 html.native-shell .lg-nav,
 html[data-native-shell].native-shell .lg-nav {
   display: none !important;
 }
-/* Keep the original bottom padding so content never hides behind the native bar.
-   The native bar floats with the same geometry (62px + gap + safe area). */
+
+/* Default native: keep original bottom padding for legacy capsule geometry */
 html[data-native-shell] .content,
 html.native-shell .content {
   padding-bottom: var(--nav-space) !important;
 }
+
+/* iOS 26+ system TabView: system tab bar is ~49pt + safe area, not 62+10+22.
+   Use the native tab bar height variable injected by native-shim.js.
+   The system already insets safe area, so we only need the bar height. */
+html[data-native-shell][data-native-tabview] .content,
+html.native-shell[data-native-tabview] .content {
+  padding-bottom: calc(var(--native-tab-bar-height, 88px) + var(--safe-bottom)) !important;
+}
+
 /* Native mode: ensure keyboard handling still hides content padding correctly;
    SwiftUI itself slides away when keyboard appears. */
 html[data-native-shell] body.lg-typing .lg-nav {

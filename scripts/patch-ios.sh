@@ -69,21 +69,31 @@ fi
 
 # Verify that the native files are in the Xcode project (acceptance check)
 echo "== Verifying native navigation in Xcode project"
-for f in NativeGlassTabBar.swift NativeShellViewController.swift; do
+for f in NativeAppTab.swift NativeTabView.swift NativeGlassTabBar.swift NativeShellViewController.swift; do
   if ! grep -q "$f" "$PBX"; then
     echo "ERROR: $f not registered in $PBX"
     exit 1
   fi
 done
+# New: verify system TabView is used (iOS 26+ native Liquid Glass, Kumone-style)
+if ! grep -q "TabView" ios/App/App/NativeTabView.swift; then
+  echo "ERROR: Native TabView not found in NativeTabView.swift (must use system TabView)"
+  exit 1
+fi
+if ! grep -q "Tab(" ios/App/App/NativeTabView.swift; then
+  echo "ERROR: Tab definition not found (expected Tab(\"Home\"...) etc.)"
+  exit 1
+fi
+# Legacy fallback still contains glassEffect for older iOS, keep check
 if ! grep -q "glassEffect(.regular, in: Capsule())" ios/App/App/NativeGlassTabBar.swift; then
-  echo "ERROR: Liquid Glass API not found in NativeGlassTabBar.swift"
+  echo "ERROR: Liquid Glass API not found in NativeGlassTabBar.swift (legacy fallback)"
   exit 1
 fi
 if ! grep -q "NativeShellViewController" ios/App/App/SceneDelegate.swift; then
   echo "ERROR: SceneDelegate not patched to NativeShellViewController"
   exit 1
 fi
-echo "  ✓ Native Liquid Glass nav verified in Xcode project"
+echo "  ✓ Native TabView + Liquid Glass nav verified in Xcode project"
 
 # --- xcodebuild wrapper for log capture (diagnostic, best-effort) ---
 WRAPPER_DIR="$HOME/wrapperbin"
